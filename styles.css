@@ -1552,10 +1552,59 @@ button {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  grid-template-columns: 2.3fr 0.8fr 0.85fr 1fr;
   gap: 40px;
   padding-bottom: 44px;
   border-bottom: 1px solid var(--rule-dark);
+}
+
+/* Managed by Bimbel ACeBa — footer credit beside the Susan School lockup */
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+
+.footer-managed {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 18px;
+  border-left: 1px solid var(--rule-dark);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.footer-aceba-logo {
+  display: block;
+  width: 54px;
+  height: auto;
+  flex: 0 0 auto;
+}
+
+.footer-managed-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.footer-managed-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-managed-name {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-on-dark);
+  margin-top: 3px;
+  white-space: nowrap;
 }
 
 .footer-tagline {
@@ -1867,6 +1916,14 @@ button {
 @media (max-width: 768px) {
   .container {
     padding: 0 20px;
+  }
+
+  .footer-aceba-logo {
+    width: 48px;
+  }
+
+  .footer-managed {
+    padding-left: 14px;
   }
 
   .announcement-link {
