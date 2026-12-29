@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="id" class="no-js">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Susan School — Buku Cerita, Aktivitas &amp; Belajar Kreatif untuk Keluarga</title>
-  <meta name="description" content="Susan School: platform buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga. Edisi Bahasa Indonesia di Lynk.id, English Edition di Amazon KDP." />
+  <title>Susan School — Storybooks, Activities &amp; Creative Learning for Families</title>
+  <meta name="description" content="Susan School: a family-friendly home for children's storybooks, activity books, and creative learning materials. English Editions on Amazon KDP, Indonesian Editions on Lynk.id." />
   <meta name="theme-color" content="#8C70F9" />
-  <meta property="og:title" content="Susan School — Buku Cerita &amp; Aktivitas Ramah Keluarga" />
-  <meta property="og:description" content="Buku cerita anak, buku aktivitas &amp; mewarnai, dan materi belajar kreatif. Edisi Indonesia di Lynk.id, English Edition di Amazon KDP." />
+  <meta property="og:title" content="Susan School — Family-Friendly Storybooks &amp; Activities" />
+  <meta property="og:description" content="Children's storybooks, activity &amp; coloring books, and creative learning materials. English Editions on Amazon KDP, Indonesian Editions on Lynk.id." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://susanschool8.github.io/" />
   <link rel="canonical" href="https://susanschool8.github.io/" />
@@ -16,10 +16,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script>
+    document.documentElement.classList.replace("no-js", "js");
+    try {
+      if (localStorage.getItem("susan-school-lang") === "id") {
+        document.documentElement.lang = "id";
+        document.documentElement.classList.add("i18n-pending");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#beranda">Lewati ke konten</a>
+  <a class="skip-link" href="#beranda" data-i18n="skip">Skip to content</a>
 
   <!-- Custom cursor -->
   <div class="cursor-dot" aria-hidden="true"></div>
@@ -28,7 +36,7 @@
   <!-- ===================== HEADER ===================== -->
   <header class="site-header" id="siteHeader">
     <div class="nav-pill">
-      <a class="logo" href="#beranda" aria-label="Susan School — kembali ke atas">
+      <a class="logo" href="#beranda" aria-label="Susan School — back to top" data-i18n-aria="logoHome">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="40" height="40">
             <rect x="2" y="2" width="60" height="60" rx="18" fill="#FDDE56" stroke="#1B1717" stroke-width="3.5"/>
@@ -44,49 +52,62 @@
         <span class="logo-text">Susan<span>School</span></span>
       </a>
 
-      <nav class="nav" id="primaryNav" aria-label="Navigasi utama">
+      <nav class="nav" id="primaryNav" aria-label="Main navigation" data-i18n-aria="navMain">
         <ul class="nav-list">
-          <li><a class="nav-link" href="#beranda">Beranda</a></li>
+          <li><a class="nav-link" href="#beranda" data-i18n="navHome">Home</a></li>
           <li class="has-dropdown">
             <button class="nav-link dropdown-toggle" id="koleksiToggle" type="button" aria-expanded="false" aria-controls="koleksiMenu" aria-haspopup="true">
-              Koleksi
+              <span data-i18n="navCollections">Collections</span>
               <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="dropdown" id="koleksiMenu" role="menu" aria-labelledby="koleksiToggle">
               <a role="menuitem" href="#koleksi" class="dropdown-item">
                 <span class="dd-icon" style="--c:#FFF3C4" aria-hidden="true">📖</span>
-                <span><strong>Buku Cerita Bergambar</strong><small>Cerita hangat untuk dibaca bersama</small></span>
+                <span><strong data-i18n="ddStory">Picture Storybooks</strong><small data-i18n="ddStorySub">Warm stories to read together</small></span>
               </a>
               <a role="menuitem" href="#koleksi" class="dropdown-item">
                 <span class="dd-icon" style="--c:#DDF3FF" aria-hidden="true">🖍️</span>
-                <span><strong>Buku Aktivitas &amp; Mewarnai</strong><small>Belajar sambil bermain dan berkarya</small></span>
+                <span><strong data-i18n="ddActivity">Activity &amp; Coloring Books</strong><small data-i18n="ddActivitySub">Learn through play and creativity</small></span>
               </a>
               <a role="menuitem" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                 <span class="dd-icon" style="--c:#ECE4FF" aria-hidden="true">🇮🇩</span>
-                <span><strong>Edisi Bahasa Indonesia</strong><small>Tersedia di Lynk.id</small></span>
+                <span><strong data-i18n="ddId">Indonesian Edition</strong><small data-i18n="ddIdSub">Available on Lynk.id</small></span>
               </a>
               <a role="menuitem" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
                 <span class="dd-icon" style="--c:#FFE3D6" aria-hidden="true">🌍</span>
-                <span><strong>English Edition</strong><small>International storefront · Amazon KDP</small></span>
+                <span><strong>English Edition</strong><small data-i18n="ddEnSub">International storefront · Amazon KDP</small></span>
               </a>
             </div>
           </li>
-          <li><a class="nav-link" href="#tentang">Tentang</a></li>
-          <li><a class="nav-link" href="#keunggulan">Keunggulan</a></li>
-          <li><a class="nav-link" href="#cara-dapat">Cara Dapat</a></li>
-          <li><a class="nav-link" href="#kontak">Kontak</a></li>
+          <li><a class="nav-link" href="#tentang" data-i18n="navAbout">About</a></li>
+          <li><a class="nav-link" href="#keunggulan" data-i18n="navWhy">Why Us</a></li>
+          <li><a class="nav-link" href="#cara-dapat" data-i18n="navHow">How to Get</a></li>
+          <li><a class="nav-link" href="#kontak" data-i18n="navContact">Contact</a></li>
+          <li class="nav-lang-mobile">
+            <span class="nav-lang-label" data-i18n="language">Language</span>
+            <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" lang="id">ID</button>
+        </div>
+          </li>
           <li class="nav-cta-mobile">
-            <a class="btn btn-coral magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span>Kunjungi Lynk.id</span></a>
+            <a class="btn btn-coral magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="visitLynk">Visit Lynk.id</span></a>
           </li>
         </ul>
       </nav>
 
-      <a class="btn btn-coral btn-sm magnetic-btn nav-cta" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">
-        <span>Kunjungi Lynk.id</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitch">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" lang="id">ID</button>
+        </div>
+        <a class="btn btn-coral btn-sm magnetic-btn nav-cta" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="visitLynk">Visit Lynk.id</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
 
-      <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Buka menu">
+      <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -117,27 +138,24 @@
 
         <div class="hero-inner">
           <div class="hero-copy">
-            <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span> Buku cerita · Aktivitas · Belajar kreatif</p>
+            <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span> <span data-i18n="eyebrow">Storybooks · Activities · Creative learning</span></p>
             <h1 class="hero-title reveal" id="heroTitle" data-delay="80">
               <span class="ht-line">Susan</span>
               <span class="ht-line ht-line-2">School</span>
             </h1>
-            <p class="hero-sub reveal" data-delay="160">
-              Dunia cerita dan aktivitas yang <em>ceria</em> untuk anak dan keluarga.
-              Buku cerita bergambar, buku aktivitas &amp; mewarnai, serta materi belajar kreatif — dalam <strong>Bahasa Indonesia</strong> dan <strong>English</strong>.
-            </p>
+            <p class="hero-sub reveal" data-delay="160" data-i18n-html="heroSub">A <em>cheerful</em> world of stories and activities for kids and families. Picture storybooks, activity &amp; coloring books, and creative learning materials — in <strong>English</strong> and <strong>Bahasa Indonesia</strong>.</p>
             <div class="hero-actions reveal" data-delay="240">
               <a class="btn btn-yellow magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">
-                <span>Belanja di Lynk.id</span>
+                <span data-i18n="shopLynk">Shop on Lynk.id</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
               <a class="btn btn-ghost magnetic-btn" href="#koleksi">
-                <span>Jelajahi Koleksi</span>
+                <span data-i18n="exploreCollections">Explore Collections</span>
               </a>
             </div>
-            <ul class="hero-langs reveal" data-delay="320" aria-label="Edisi bahasa">
-              <li><a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">🇮🇩 Edisi Bahasa Indonesia · Lynk.id</a></li>
-              <li><a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer">🌍 English Edition · Amazon KDP</a></li>
+            <ul class="hero-langs reveal" data-delay="320" aria-label="Language editions" data-i18n-aria="editionsLabel">
+              <li><a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="heroIdLink">🇮🇩 Indonesian Edition · Lynk.id</span></a></li>
+              <li><a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>🌍 English Edition · Amazon KDP</span></a></li>
             </ul>
           </div>
 
@@ -200,9 +218,9 @@
               </g></g>
             </svg>
 
-            <span class="sticker sticker-1">Seru!</span>
-            <span class="sticker sticker-2">Ramah Anak!</span>
-            <span class="sticker sticker-3">Kreatif!</span>
+            <span class="sticker sticker-1" data-i18n="stickerFun">Fun!</span>
+            <span class="sticker sticker-2" data-i18n="stickerKind">Kid-Friendly!</span>
+            <span class="sticker sticker-3" data-i18n="stickerCreative">Creative!</span>
             <span class="sticker sticker-4">ID &amp; EN</span>
           </div>
         </div>
@@ -237,19 +255,16 @@
             <path d="M40 60l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
             <path d="M310 230l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z" fill="#8C70F9" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
           </svg>
-          <span class="sticker sticker-about">Baca Bareng!</span>
+          <span class="sticker sticker-about" data-i18n="stickerRead">Read Together!</span>
         </div>
         <div class="about-copy">
-          <p class="kicker reveal">Tentang <em>Susan School</em></p>
-          <h2 class="section-title reveal" id="tentangTitle" data-delay="60">Tempat cerita, warna, dan rasa ingin tahu <em>bertemu</em></h2>
-          <p class="lead reveal" data-delay="120">
-            Susan School adalah platform buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga.
-            Kami percaya waktu membaca dan bermain bersama adalah cara sederhana untuk menumbuhkan imajinasi, bahasa, dan kedekatan keluarga.
-          </p>
+          <p class="kicker reveal" data-i18n-html="aboutKicker">About <em>Susan School</em></p>
+          <h2 class="section-title reveal" id="tentangTitle" data-delay="60" data-i18n-html="aboutTitle">Where stories, colors, and curiosity <em>meet</em></h2>
+          <p class="lead reveal" data-delay="120" data-i18n="aboutLead">Susan School is a family-friendly home for children's storybooks, activity books, and creative learning materials. We believe reading and playing together is a simple way to grow imagination, language, and family closeness.</p>
           <ul class="about-points">
-            <li class="reveal" data-delay="160"><span class="ap-icon" aria-hidden="true">📚</span><div><strong>Cerita yang hangat</strong><p>Buku cerita bergambar yang mengajak anak berimajinasi.</p></div></li>
-            <li class="reveal" data-delay="220"><span class="ap-icon" aria-hidden="true">🎨</span><div><strong>Aktivitas yang menyenangkan</strong><p>Mewarnai dan aktivitas kreatif untuk belajar sambil bermain.</p></div></li>
-            <li class="reveal" data-delay="280"><span class="ap-icon" aria-hidden="true">🌏</span><div><strong>Dua bahasa</strong><p>Edisi Bahasa Indonesia di Lynk.id dan English Edition di Amazon KDP.</p></div></li>
+            <li class="reveal" data-delay="160"><span class="ap-icon" aria-hidden="true">📚</span><div><strong data-i18n="ap1Title">Warm stories</strong><p data-i18n="ap1Text">Picture storybooks that invite children to imagine.</p></div></li>
+            <li class="reveal" data-delay="220"><span class="ap-icon" aria-hidden="true">🎨</span><div><strong data-i18n="ap2Title">Joyful activities</strong><p data-i18n="ap2Text">Coloring and creative activities for learning through play.</p></div></li>
+            <li class="reveal" data-delay="280"><span class="ap-icon" aria-hidden="true">🌏</span><div><strong data-i18n="ap3Title">Two languages</strong><p data-i18n="ap3Text">English Editions on Amazon KDP and Indonesian Editions on Lynk.id.</p></div></li>
           </ul>
         </div>
       </div>
@@ -259,9 +274,9 @@
     <section class="section koleksi" id="koleksi" aria-labelledby="koleksiTitle">
       <div class="container">
         <div class="section-head center">
-          <p class="kicker reveal">Koleksi &amp; <em>Kategori</em></p>
-          <h2 class="section-title reveal" id="koleksiTitle" data-delay="60">Pilih petualangan <em>belajar</em> hari ini</h2>
-          <p class="lead reveal" data-delay="120">Tiga kategori utama Susan School untuk menemani anak membaca, berkarya, dan belajar bahasa.</p>
+          <p class="kicker reveal" data-i18n-html="colKicker">Collections &amp; <em>Categories</em></p>
+          <h2 class="section-title reveal" id="koleksiTitle" data-delay="60" data-i18n-html="colTitle">Pick today's learning <em>adventure</em></h2>
+          <p class="lead reveal" data-delay="120" data-i18n="colLead">Three main Susan School collections to keep children company as they read, create, and learn languages.</p>
         </div>
 
         <div class="cards-3">
@@ -269,7 +284,7 @@
           <article class="cat-card tilt-card spotlight-card card-coral reveal" data-delay="0">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-glare" aria-hidden="true"></div>
-            <span class="card-tag">Bahasa Indonesia</span>
+            <span class="card-tag" data-i18n="tagIndonesian">Indonesian</span>
             <div class="cat-art" aria-hidden="true">
               <svg viewBox="0 0 240 200">
                 <ellipse cx="120" cy="184" rx="80" ry="9" fill="#1B1717" opacity=".12"/>
@@ -291,16 +306,16 @@
                 </g>
               </svg>
             </div>
-            <h3 class="cat-title">Buku Cerita Anak</h3>
-            <p class="cat-text">Buku cerita bergambar dengan ilustrasi penuh warna, cocok dibacakan orang tua sebelum tidur atau dibaca bersama.</p>
-            <a class="card-link magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span>Lihat di Lynk.id</span> <span aria-hidden="true">→</span></a>
+            <h3 class="cat-title" data-i18n="card1Title">Children's Storybooks</h3>
+            <p class="cat-text" data-i18n="card1Text">Picture storybooks with colorful illustrations, perfect for parents to read aloud at bedtime or to enjoy together.</p>
+            <a class="card-link magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="seeLynk">See on Lynk.id</span> <span aria-hidden="true">→</span></a>
           </article>
 
           <!-- Card 2 -->
           <article class="cat-card tilt-card spotlight-card card-violet reveal stagger-down" data-delay="120">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="card-glare" aria-hidden="true"></div>
-            <span class="card-tag">Aktivitas Kreatif</span>
+            <span class="card-tag" data-i18n="tagActivity">Creative Activities</span>
             <div class="cat-art" aria-hidden="true">
               <svg viewBox="0 0 240 200">
                 <ellipse cx="120" cy="186" rx="84" ry="9" fill="#1B1717" opacity=".12"/>
@@ -327,9 +342,9 @@
                 </g>
               </svg>
             </div>
-            <h3 class="cat-title">Aktivitas &amp; Mewarnai</h3>
-            <p class="cat-text">Buku aktivitas dan mewarnai yang mengajak anak berlatih motorik, fokus, dan kreativitas sambil bermain.</p>
-            <a class="card-link magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span>Lihat di Lynk.id</span> <span aria-hidden="true">→</span></a>
+            <h3 class="cat-title" data-i18n="card2Title">Activities &amp; Coloring</h3>
+            <p class="cat-text" data-i18n="card2Text">Activity and coloring books that invite children to practice motor skills, focus, and creativity while they play.</p>
+            <a class="card-link magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="seeLynk">See on Lynk.id</span> <span aria-hidden="true">→</span></a>
           </article>
 
           <!-- Card 3 -->
@@ -360,8 +375,8 @@
               </svg>
             </div>
             <h3 class="cat-title">English Edition</h3>
-            <p class="cat-text">Edisi bahasa Inggris untuk keluarga yang ingin mengenalkan bahasa Inggris lewat cerita dan aktivitas. Tersedia di Amazon KDP.</p>
-            <a class="card-link magnetic-btn" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>Lihat di Amazon KDP</span> <span aria-hidden="true">→</span></a>
+            <p class="cat-text" data-i18n="card3Text">English-language editions for families who want to enjoy stories and activities in English. Available on Amazon KDP.</p>
+            <a class="card-link magnetic-btn" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span data-i18n="seeKdp">See on Amazon KDP</span> <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -372,18 +387,18 @@
       <svg class="divider divider-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 0 480 80 720 40S1200 0 1440 40V0H0z" fill="#FFFBF2"/></svg>
       <div class="container">
         <div class="section-head center">
-          <p class="kicker reveal">Kenapa <em>Keluarga</em> Suka</p>
-          <h2 class="section-title reveal" id="keunggulanTitle" data-delay="60">Kenapa Keluarga Suka <em>Susan School</em></h2>
-          <p class="lead reveal" data-delay="120">Dibuat dengan nilai yang ramah anak, ceria, dan mudah dinikmati bersama di rumah.</p>
+          <p class="kicker reveal" data-i18n-html="whyKicker">Why <em>Families</em> Love Us</p>
+          <h2 class="section-title reveal" id="keunggulanTitle" data-delay="60" data-i18n-html="whyTitle">Why Families Love <em>Susan School</em></h2>
+          <p class="lead reveal" data-delay="120" data-i18n="whyLead">Made with kid-friendly, cheerful values that are easy to enjoy together at home.</p>
         </div>
 
         <div class="bento">
           <article class="bento-tile bento-a tilt-card spotlight-card reveal" data-delay="0">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="bento-copy">
-              <span class="bento-badge">🛡️ Aman</span>
-              <h3>Ramah Anak &amp; Aman</h3>
-              <p>Konten yang hangat dan sesuai untuk anak, sehingga orang tua bisa menemani dengan tenang.</p>
+              <span class="bento-badge" data-i18n="badgeSafe">🛡️ Safe</span>
+              <h3 data-i18n="bentoSafeTitle">Kid-Friendly &amp; Safe</h3>
+              <p data-i18n="bentoSafeText">Warm content made with children in mind, so parents can join in with peace of mind.</p>
             </div>
             <div class="bento-art" aria-hidden="true">
               <svg viewBox="0 0 220 180">
@@ -403,8 +418,8 @@
               <span class="eye"><span class="pupil"></span></span>
               <span class="eye"><span class="pupil"></span></span>
             </div>
-            <h3>Dua Bahasa<br />ID &amp; EN</h3>
-            <p>Edisi Bahasa Indonesia dan English Edition.</p>
+            <h3 data-i18n-html="bentoLangTitle">Two Languages<br />ID &amp; EN</h3>
+            <p data-i18n="bentoLangText">English Editions and Indonesian Editions.</p>
           </article>
 
           <article class="bento-tile bento-c tilt-card spotlight-card reveal" data-delay="180">
@@ -418,16 +433,16 @@
                 <circle cx="136" cy="92" r="10" fill="#5BC0EB" stroke="#1B1717" stroke-width="3"/>
               </svg>
             </div>
-            <h3>Ilustrasi Penuh Warna</h3>
-            <p>Gambar ceria yang mengundang anak untuk melihat, menunjuk, dan bercerita.</p>
+            <h3 data-i18n="bentoIllusTitle">Colorful Illustrations</h3>
+            <p data-i18n="bentoIllusText">Cheerful pictures that invite children to look, point, and tell stories.</p>
           </article>
 
           <article class="bento-tile bento-d tilt-card spotlight-card reveal" data-delay="120">
             <div class="card-glow" aria-hidden="true"></div>
             <div class="bento-copy">
               <span class="bento-badge">🖨️ + 📱</span>
-              <h3>Siap Cetak &amp; Digital</h3>
-              <p>Nikmati buku secara digital di perangkat, atau cetak untuk aktivitas mewarnai dan belajar bersama.</p>
+              <h3 data-i18n="bentoPrintTitle">Print-Ready &amp; Digital</h3>
+              <p data-i18n="bentoPrintText">Enjoy the books digitally on a device, or print them for coloring and learning together.</p>
             </div>
             <div class="bento-art" aria-hidden="true">
               <svg viewBox="0 0 240 170">
@@ -457,8 +472,8 @@
                 <path d="M88 20l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FA7447" stroke="#1B1717" stroke-width="2"/>
               </svg>
             </div>
-            <h3>Waktu Bersama Keluarga</h3>
-            <p>Dirancang untuk dibaca, diwarnai, dan dimainkan bersama orang tua dan anak.</p>
+            <h3 data-i18n="bentoFamilyTitle">Family Time Together</h3>
+            <p data-i18n="bentoFamilyText">Designed to be read, colored, and played with by parents and children together.</p>
           </article>
         </div>
       </div>
@@ -469,8 +484,8 @@
     <section class="section steps" id="cara-dapat" aria-labelledby="caraTitle">
       <div class="container">
         <div class="section-head center">
-          <p class="kicker reveal">Cara <em>Mendapatkan</em> Buku</p>
-          <h2 class="section-title reveal" id="caraTitle" data-delay="60">Tiga langkah <em>mudah</em> untuk mulai</h2>
+          <p class="kicker reveal" data-i18n-html="howKicker">How to <em>Get</em> Our Books</p>
+          <h2 class="section-title reveal" id="caraTitle" data-delay="60" data-i18n-html="howTitle">Three <em>easy</em> steps to get started</h2>
         </div>
 
         <ol class="steps-list">
@@ -485,8 +500,8 @@
                 <text x="116" y="72" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#C9532F">EN</text>
               </svg>
             </div>
-            <h3>Pilih Edisi</h3>
-            <p>Pilih edisi <strong>Bahasa Indonesia</strong> atau <strong>English Edition</strong> sesuai kebutuhan keluarga.</p>
+            <h3 data-i18n="step1Title">Choose an Edition</h3>
+            <p data-i18n-html="step1Text">Choose the <strong>English Edition</strong> or the <strong>Indonesian Edition</strong>, whichever suits your family.</p>
           </li>
           <li class="step-arrow reveal" data-delay="80" aria-hidden="true">
             <svg viewBox="0 0 80 40"><path d="M6 22c18-16 40-16 62 0" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M60 12l12 10-12 10" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -503,8 +518,8 @@
                 <circle cx="80" cy="34" r="6" fill="#FDDE56" stroke="#1B1717" stroke-width="2"/>
               </svg>
             </div>
-            <h3>Akses di Lynk.id atau Amazon KDP</h3>
-            <p>Edisi Indonesia tersedia di <a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">Lynk.id</a>, English Edition di <a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer">Amazon KDP</a>.</p>
+            <h3 data-i18n="step2Title">Visit Amazon KDP or Lynk.id</h3>
+            <p data-i18n-html="step2Text">English Editions are on <a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer">Amazon KDP</a>, and Indonesian Editions are on <a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">Lynk.id</a>.</p>
           </li>
           <li class="step-arrow reveal" data-delay="200" aria-hidden="true">
             <svg viewBox="0 0 80 40"><path d="M6 22c18-16 40-16 62 0" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M60 12l12 10-12 10" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -520,8 +535,8 @@
                 <path d="M36 64h30M36 78h24M94 64h30M94 78h22" stroke="#C9BEF7" stroke-width="5" stroke-linecap="round"/>
               </svg>
             </div>
-            <h3>Baca &amp; Main Bersama Keluarga!</h3>
-            <p>Buka bukunya, baca ceritanya, warnai halamannya, dan nikmati waktu belajar yang menyenangkan.</p>
+            <h3 data-i18n="step3Title">Read &amp; Play Together as a Family!</h3>
+            <p data-i18n="step3Text">Open the book, read the story, color the pages, and enjoy happy learning time together.</p>
           </li>
         </ol>
       </div>
@@ -536,11 +551,11 @@
           <svg class="doodle cta-cloud float delay-2" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 50c-10 0-16-7-16-15S11 20 20 21c2-11 13-17 23-13 6-8 20-8 26 0 9-3 20 3 21 13 10-1 18 6 18 15s-7 14-16 14z" fill="#fff" opacity=".9" stroke="#1B1717" stroke-width="2.6" stroke-linejoin="round"/></svg>
 
           <div class="cta-copy">
-            <p class="kicker kicker-light reveal">Yuk, mulai <em>petualangannya!</em></p>
-            <h2 class="cta-title reveal" id="ctaTitle" data-delay="60">Siap membaca &amp; berkarya bersama si kecil?</h2>
-            <p class="cta-text reveal" data-delay="120">Temukan buku cerita, buku aktivitas, dan materi belajar kreatif Susan School di platform pilihan keluarga.</p>
+            <p class="kicker kicker-light reveal" data-i18n-html="ctaKicker">Come on, let the <em>adventure</em> begin!</p>
+            <h2 class="cta-title reveal" id="ctaTitle" data-delay="60" data-i18n="ctaTitle">Ready to read &amp; create with your little one?</h2>
+            <p class="cta-text reveal" data-delay="120" data-i18n="ctaText">Find Susan School storybooks, activity books, and creative learning materials on the platform that suits your family.</p>
             <div class="cta-actions reveal" data-delay="180">
-              <a class="btn btn-yellow magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span>Edisi Indonesia · Lynk.id</span></a>
+              <a class="btn btn-yellow magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="ctaId">Indonesian Edition · Lynk.id</span></a>
               <a class="btn btn-dark magnetic-btn" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>English Edition · Amazon KDP</span></a>
             </div>
           </div>
@@ -569,7 +584,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="#beranda" aria-label="Susan School — kembali ke atas">
+        <a class="logo" href="#beranda" aria-label="Susan School — back to top" data-i18n-aria="logoHome">
           <span class="logo-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="40" height="40">
               <rect x="2" y="2" width="60" height="60" rx="18" fill="#FDDE56" stroke="#1B1717" stroke-width="3.5"/>
@@ -581,35 +596,35 @@
           </span>
           <span class="logo-text">Susan<span>School</span></span>
         </a>
-        <p>Buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga — dalam Bahasa Indonesia dan English.</p>
+        <p data-i18n="footerBrand">Children's storybooks, activity books, and creative learning materials for families — in English and Bahasa Indonesia.</p>
       </div>
-      <nav class="footer-col" aria-label="Navigasi footer">
-        <h3>Jelajahi</h3>
+      <nav class="footer-col" aria-label="Footer navigation" data-i18n-aria="footerNav">
+        <h3 data-i18n="footerExplore">Explore</h3>
         <ul>
-          <li><a href="#beranda">Beranda</a></li>
-          <li><a href="#tentang">Tentang</a></li>
-          <li><a href="#koleksi">Koleksi</a></li>
-          <li><a href="#keunggulan">Keunggulan</a></li>
-          <li><a href="#cara-dapat">Cara Dapat</a></li>
+          <li><a href="#beranda" data-i18n="navHome">Home</a></li>
+          <li><a href="#tentang" data-i18n="navAbout">About</a></li>
+          <li><a href="#koleksi" data-i18n="navCollections">Collections</a></li>
+          <li><a href="#keunggulan" data-i18n="navWhy">Why Us</a></li>
+          <li><a href="#cara-dapat" data-i18n="navHow">How to Get</a></li>
         </ul>
       </nav>
       <div class="footer-col">
-        <h3>Dapatkan Buku</h3>
+        <h3 data-i18n="footerGet">Get the Books</h3>
         <ul>
-          <li><a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">🇮🇩 Edisi Bahasa Indonesia — Lynk.id</a></li>
-          <li><a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer">🌍 English Edition — Amazon KDP</a></li>
+          <li><a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="footerId">🇮🇩 Indonesian Edition — Lynk.id</span></a></li>
+          <li><a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>🌍 English Edition — Amazon KDP</span></a></li>
         </ul>
-        <p class="footer-note">Amazon KDP adalah etalase internasional untuk English Edition.</p>
+        <p class="footer-note" data-i18n="footerNote">Amazon KDP is the international storefront for the English Edition.</p>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© <span id="year">2026</span> Susan School. Dibuat dengan <span aria-hidden="true">💛</span><span class="sr-only">cinta</span> untuk keluarga.</p>
-      <p class="footer-tag">Ramah Anak · Kreatif · ID &amp; EN</p>
+      <p data-i18n-html="footerCopy">© <span id="year">2026</span> Susan School. Made with <span aria-hidden="true">💛</span><span class="sr-only">love</span> for families.</p>
+      <p class="footer-tag" data-i18n="footerTag">Kid-Friendly · Creative · ID &amp; EN</p>
     </div>
   </footer>
 
   <!-- Back to top -->
-  <button class="back-to-top magnetic-btn" id="backToTop" type="button" aria-label="Kembali ke atas">
+  <button class="back-to-top magnetic-btn" id="backToTop" type="button" aria-label="Back to top" data-i18n-aria="backTop">
     <svg viewBox="0 0 48 64" width="30" height="40" aria-hidden="true">
       <path d="M24 2c10 8 14 22 11 36H13C10 24 14 10 24 2z" fill="#fff" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
       <circle cx="24" cy="22" r="6" fill="#8C70F9" stroke="#1B1717" stroke-width="2.5"/>

@@ -109,7 +109,7 @@
     if (!nav || !hamburger) return;
     nav.classList.remove("is-open");
     hamburger.setAttribute("aria-expanded", "false");
-    hamburger.setAttribute("aria-label", "Buka menu");
+    hamburger.setAttribute("aria-label", t("openMenu"));
   }
   if (hamburger && nav) {
     hamburger.addEventListener("click", () => {
@@ -119,7 +119,7 @@
       } else {
         nav.classList.add("is-open");
         hamburger.setAttribute("aria-expanded", "true");
-        hamburger.setAttribute("aria-label", "Tutup menu");
+        hamburger.setAttribute("aria-label", t("closeMenu"));
       }
     });
   }
@@ -410,4 +410,280 @@
   /* ---------- Footer year ---------- */
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+
+  /* ---------- Language switcher (EN default / ID) ---------- */
+  const LANG_KEY = "susan-school-lang";
+  const I18N = {
+    en: {
+      title: "Susan School — Storybooks, Activities & Creative Learning for Families",
+      description: "Susan School: a family-friendly home for children's storybooks, activity books, and creative learning materials. English Editions on Amazon KDP, Indonesian Editions on Lynk.id.",
+      skip: "Skip to content",
+      logoHome: "Susan School — back to top",
+      navMain: "Main navigation",
+      navHome: "Home",
+      navCollections: "Collections",
+      ddStory: "Picture Storybooks",
+      ddStorySub: "Warm stories to read together",
+      ddActivity: "Activity & Coloring Books",
+      ddActivitySub: "Learn through play and creativity",
+      ddId: "Indonesian Edition",
+      ddIdSub: "Available on Lynk.id",
+      ddEnSub: "International storefront · Amazon KDP",
+      navAbout: "About",
+      navWhy: "Why Us",
+      navHow: "How to Get",
+      navContact: "Contact",
+      language: "Language",
+      langSwitch: "Language",
+      visitLynk: "Visit Lynk.id",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
+      eyebrow: "Storybooks · Activities · Creative learning",
+      heroSub: "A <em>cheerful</em> world of stories and activities for kids and families. Picture storybooks, activity &amp; coloring books, and creative learning materials — in <strong>English</strong> and <strong>Bahasa Indonesia</strong>.",
+      shopLynk: "Shop on Lynk.id",
+      exploreCollections: "Explore Collections",
+      editionsLabel: "Language editions",
+      heroIdLink: "🇮🇩 Indonesian Edition · Lynk.id",
+      stickerFun: "Fun!",
+      stickerKind: "Kid-Friendly!",
+      stickerCreative: "Creative!",
+      stickerRead: "Read Together!",
+      aboutKicker: "About <em>Susan School</em>",
+      aboutTitle: "Where stories, colors, and curiosity <em>meet</em>",
+      aboutLead: "Susan School is a family-friendly home for children's storybooks, activity books, and creative learning materials. We believe reading and playing together is a simple way to grow imagination, language, and family closeness.",
+      ap1Title: "Warm stories",
+      ap1Text: "Picture storybooks that invite children to imagine.",
+      ap2Title: "Joyful activities",
+      ap2Text: "Coloring and creative activities for learning through play.",
+      ap3Title: "Two languages",
+      ap3Text: "English Editions on Amazon KDP and Indonesian Editions on Lynk.id.",
+      colKicker: "Collections &amp; <em>Categories</em>",
+      colTitle: "Pick today's learning <em>adventure</em>",
+      colLead: "Three main Susan School collections to keep children company as they read, create, and learn languages.",
+      tagIndonesian: "Indonesian",
+      card1Title: "Children's Storybooks",
+      card1Text: "Picture storybooks with colorful illustrations, perfect for parents to read aloud at bedtime or to enjoy together.",
+      seeLynk: "See on Lynk.id",
+      tagActivity: "Creative Activities",
+      card2Title: "Activities &amp; Coloring",
+      card2Text: "Activity and coloring books that invite children to practice motor skills, focus, and creativity while they play.",
+      card3Text: "English-language editions for families who want to enjoy stories and activities in English. Available on Amazon KDP.",
+      seeKdp: "See on Amazon KDP",
+      whyKicker: "Why <em>Families</em> Love Us",
+      whyTitle: "Why Families Love <em>Susan School</em>",
+      whyLead: "Made with kid-friendly, cheerful values that are easy to enjoy together at home.",
+      badgeSafe: "🛡️ Safe",
+      bentoSafeTitle: "Kid-Friendly &amp; Safe",
+      bentoSafeText: "Warm content made with children in mind, so parents can join in with peace of mind.",
+      bentoLangTitle: "Two Languages<br />ID &amp; EN",
+      bentoLangText: "English Editions and Indonesian Editions.",
+      bentoIllusTitle: "Colorful Illustrations",
+      bentoIllusText: "Cheerful pictures that invite children to look, point, and tell stories.",
+      bentoPrintTitle: "Print-Ready &amp; Digital",
+      bentoPrintText: "Enjoy the books digitally on a device, or print them for coloring and learning together.",
+      bentoFamilyTitle: "Family Time Together",
+      bentoFamilyText: "Designed to be read, colored, and played with by parents and children together.",
+      howKicker: "How to <em>Get</em> Our Books",
+      howTitle: "Three <em>easy</em> steps to get started",
+      step1Title: "Choose an Edition",
+      step1Text: "Choose the <strong>English Edition</strong> or the <strong>Indonesian Edition</strong>, whichever suits your family.",
+      step2Title: "Visit Amazon KDP or Lynk.id",
+      step2Text: "English Editions are on <a href=\"https://kdp.amazon.com\" target=\"_blank\" rel=\"noopener noreferrer\">Amazon KDP</a>, and Indonesian Editions are on <a href=\"https://lynk.id/susan_school\" target=\"_blank\" rel=\"noopener noreferrer\">Lynk.id</a>.",
+      step3Title: "Read &amp; Play Together as a Family!",
+      step3Text: "Open the book, read the story, color the pages, and enjoy happy learning time together.",
+      ctaKicker: "Come on, let the <em>adventure</em> begin!",
+      ctaTitle: "Ready to read &amp; create with your little one?",
+      ctaText: "Find Susan School storybooks, activity books, and creative learning materials on the platform that suits your family.",
+      ctaId: "Indonesian Edition · Lynk.id",
+      footerBrand: "Children's storybooks, activity books, and creative learning materials for families — in English and Bahasa Indonesia.",
+      footerNav: "Footer navigation",
+      footerExplore: "Explore",
+      footerGet: "Get the Books",
+      footerId: "🇮🇩 Indonesian Edition — Lynk.id",
+      footerNote: "Amazon KDP is the international storefront for the English Edition.",
+      footerCopy: "© <span id=\"year\">2026</span> Susan School. Made with <span aria-hidden=\"true\">💛</span><span class=\"sr-only\">love</span> for families.",
+      footerTag: "Kid-Friendly · Creative · ID &amp; EN",
+      backTop: "Back to top"
+    },
+    id: {
+      title: "Susan School — Buku Cerita, Aktivitas & Belajar Kreatif untuk Keluarga",
+      description: "Susan School: platform buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga. Edisi Bahasa Indonesia di Lynk.id, English Edition di Amazon KDP.",
+      skip: "Lewati ke konten",
+      logoHome: "Susan School — kembali ke atas",
+      navMain: "Navigasi utama",
+      navHome: "Beranda",
+      navCollections: "Koleksi",
+      ddStory: "Buku Cerita Bergambar",
+      ddStorySub: "Cerita hangat untuk dibaca bersama",
+      ddActivity: "Buku Aktivitas & Mewarnai",
+      ddActivitySub: "Belajar sambil bermain dan berkarya",
+      ddId: "Edisi Bahasa Indonesia",
+      ddIdSub: "Tersedia di Lynk.id",
+      ddEnSub: "Etalase internasional · Amazon KDP",
+      navAbout: "Tentang",
+      navWhy: "Keunggulan",
+      navHow: "Cara Dapat",
+      navContact: "Kontak",
+      language: "Bahasa",
+      langSwitch: "Bahasa",
+      visitLynk: "Kunjungi Lynk.id",
+      openMenu: "Buka menu",
+      closeMenu: "Tutup menu",
+      eyebrow: "Buku cerita · Aktivitas · Belajar kreatif",
+      heroSub: "Dunia cerita dan aktivitas yang <em>ceria</em> untuk anak dan keluarga. Buku cerita bergambar, buku aktivitas &amp; mewarnai, serta materi belajar kreatif — dalam <strong>Bahasa Indonesia</strong> dan <strong>English</strong>.",
+      shopLynk: "Belanja di Lynk.id",
+      exploreCollections: "Jelajahi Koleksi",
+      editionsLabel: "Edisi bahasa",
+      heroIdLink: "🇮🇩 Edisi Bahasa Indonesia · Lynk.id",
+      stickerFun: "Seru!",
+      stickerKind: "Ramah Anak!",
+      stickerCreative: "Kreatif!",
+      stickerRead: "Baca Bareng!",
+      aboutKicker: "Tentang <em>Susan School</em>",
+      aboutTitle: "Tempat cerita, warna, dan rasa ingin tahu <em>bertemu</em>",
+      aboutLead: "Susan School adalah platform buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga. Kami percaya waktu membaca dan bermain bersama adalah cara sederhana untuk menumbuhkan imajinasi, bahasa, dan kedekatan keluarga.",
+      ap1Title: "Cerita yang hangat",
+      ap1Text: "Buku cerita bergambar yang mengajak anak berimajinasi.",
+      ap2Title: "Aktivitas yang menyenangkan",
+      ap2Text: "Mewarnai dan aktivitas kreatif untuk belajar sambil bermain.",
+      ap3Title: "Dua bahasa",
+      ap3Text: "Edisi Bahasa Indonesia di Lynk.id dan English Edition di Amazon KDP.",
+      colKicker: "Koleksi &amp; <em>Kategori</em>",
+      colTitle: "Pilih petualangan <em>belajar</em> hari ini",
+      colLead: "Tiga kategori utama Susan School untuk menemani anak membaca, berkarya, dan belajar bahasa.",
+      tagIndonesian: "Bahasa Indonesia",
+      card1Title: "Buku Cerita Anak",
+      card1Text: "Buku cerita bergambar dengan ilustrasi penuh warna, cocok dibacakan orang tua sebelum tidur atau dibaca bersama.",
+      seeLynk: "Lihat di Lynk.id",
+      tagActivity: "Aktivitas Kreatif",
+      card2Title: "Aktivitas &amp; Mewarnai",
+      card2Text: "Buku aktivitas dan mewarnai yang mengajak anak berlatih motorik, fokus, dan kreativitas sambil bermain.",
+      card3Text: "Edisi bahasa Inggris untuk keluarga yang ingin menikmati cerita dan aktivitas dalam bahasa Inggris. Tersedia di Amazon KDP.",
+      seeKdp: "Lihat di Amazon KDP",
+      whyKicker: "Kenapa <em>Keluarga</em> Suka",
+      whyTitle: "Kenapa Keluarga Suka <em>Susan School</em>",
+      whyLead: "Dibuat dengan nilai yang ramah anak, ceria, dan mudah dinikmati bersama di rumah.",
+      badgeSafe: "🛡️ Aman",
+      bentoSafeTitle: "Ramah Anak &amp; Aman",
+      bentoSafeText: "Konten yang hangat dan sesuai untuk anak, sehingga orang tua bisa menemani dengan tenang.",
+      bentoLangTitle: "Dua Bahasa<br />ID &amp; EN",
+      bentoLangText: "Edisi Bahasa Indonesia dan English Edition.",
+      bentoIllusTitle: "Ilustrasi Penuh Warna",
+      bentoIllusText: "Gambar ceria yang mengundang anak untuk melihat, menunjuk, dan bercerita.",
+      bentoPrintTitle: "Siap Cetak &amp; Digital",
+      bentoPrintText: "Nikmati buku secara digital di perangkat, atau cetak untuk aktivitas mewarnai dan belajar bersama.",
+      bentoFamilyTitle: "Waktu Bersama Keluarga",
+      bentoFamilyText: "Dirancang untuk dibaca, diwarnai, dan dimainkan bersama orang tua dan anak.",
+      howKicker: "Cara <em>Mendapatkan</em> Buku",
+      howTitle: "Tiga langkah <em>mudah</em> untuk mulai",
+      step1Title: "Pilih Edisi",
+      step1Text: "Pilih edisi <strong>Bahasa Indonesia</strong> atau <strong>English Edition</strong> sesuai kebutuhan keluarga.",
+      step2Title: "Akses di Lynk.id atau Amazon KDP",
+      step2Text: "Edisi Indonesia tersedia di <a href=\"https://lynk.id/susan_school\" target=\"_blank\" rel=\"noopener noreferrer\">Lynk.id</a>, English Edition di <a href=\"https://kdp.amazon.com\" target=\"_blank\" rel=\"noopener noreferrer\">Amazon KDP</a>.",
+      step3Title: "Baca &amp; Main Bersama Keluarga!",
+      step3Text: "Buka bukunya, baca ceritanya, warnai halamannya, dan nikmati waktu belajar yang menyenangkan.",
+      ctaKicker: "Yuk, mulai <em>petualangannya!</em>",
+      ctaTitle: "Siap membaca &amp; berkarya bersama si kecil?",
+      ctaText: "Temukan buku cerita, buku aktivitas, dan materi belajar kreatif Susan School di platform pilihan keluarga.",
+      ctaId: "Edisi Indonesia · Lynk.id",
+      footerBrand: "Buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga — dalam Bahasa Indonesia dan English.",
+      footerNav: "Navigasi footer",
+      footerExplore: "Jelajahi",
+      footerGet: "Dapatkan Buku",
+      footerId: "🇮🇩 Edisi Bahasa Indonesia — Lynk.id",
+      footerNote: "Amazon KDP adalah etalase internasional untuk English Edition.",
+      footerCopy: "© <span id=\"year\">2026</span> Susan School. Dibuat dengan <span aria-hidden=\"true\">💛</span><span class=\"sr-only\">cinta</span> untuk keluarga.",
+      footerTag: "Ramah Anak · Kreatif · ID &amp; EN",
+      backTop: "Kembali ke atas"
+    }
+  };
+
+  let currentLang = "en";
+
+  function t(key) {
+    const dict = I18N[currentLang] || I18N.en;
+    return dict[key] != null ? dict[key] : (I18N.en[key] || "");
+  }
+
+  function readStoredLang() {
+    try {
+      const v = localStorage.getItem(LANG_KEY);
+      return v === "id" || v === "en" ? v : "en";
+    } catch (e) {
+      return "en";
+    }
+  }
+
+  function storeLang(lang) {
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage unavailable */ }
+  }
+
+  function decodeEntities(str) {
+    if (str.indexOf("&") === -1) return str;
+    const ta = document.createElement("textarea");
+    ta.innerHTML = str;
+    return ta.value;
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === "id" ? "id" : "en";
+    const dict = I18N[currentLang];
+    document.documentElement.lang = currentLang;
+    document.title = dict.title;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute("content", dict.description);
+
+    $$("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] != null) el.textContent = decodeEntities(dict[key]);
+    });
+    $$("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+    $$("[data-i18n-aria]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-aria");
+      if (dict[key] != null) el.setAttribute("aria-label", dict[key]);
+    });
+
+    if (hamburger) {
+      const open = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-label", open ? dict.closeMenu : dict.openMenu);
+    }
+
+    $$(".lang-btn").forEach((btn) => {
+      const active = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    const yearEl = $("#year");
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    document.documentElement.classList.remove("i18n-pending");
+  }
+
+  function switchLanguage(lang) {
+    if (lang !== "en" && lang !== "id") return;
+    if (lang === currentLang) return;
+    storeLang(lang);
+    if (reduceMotion.matches) {
+      applyLanguage(lang);
+      return;
+    }
+    document.body.classList.add("lang-switching");
+    window.setTimeout(() => {
+      applyLanguage(lang);
+      document.body.classList.remove("lang-switching");
+    }, 160);
+  }
+
+  function initLanguage() {
+    applyLanguage(readStoredLang());
+    $$(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchLanguage(btn.getAttribute("data-lang")));
+    });
+  }
+
+  initLanguage();
 })();
