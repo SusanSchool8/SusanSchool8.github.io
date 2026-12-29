@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
   <script>
     document.documentElement.classList.replace("no-js", "js");
     try {
@@ -543,7 +543,7 @@
     </section>
 
     <!-- ===================== CTA ===================== -->
-    <section class="section cta" id="kontak" aria-labelledby="ctaTitle">
+    <section class="section cta" id="mulai" aria-labelledby="ctaTitle">
       <div class="container">
         <div class="cta-card reveal pop">
           <svg class="doodle cta-star cs1 float" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
@@ -574,6 +574,37 @@
               <circle cx="40" cy="60" r="6" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5"/>
               <circle cx="226" cy="90" r="5" fill="#fff" stroke="#1B1717" stroke-width="2.5"/>
             </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section contact" id="kontak" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="contact-card reveal pop">
+          <svg class="doodle contact-star float" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <div class="contact-art" aria-hidden="true">
+            <svg viewBox="0 0 220 220" class="float">
+              <circle cx="110" cy="110" r="96" fill="#fff" stroke="#1B1717" stroke-width="4" stroke-dasharray="10 9"/>
+              <path d="M110 34c-40 0-72 29-72 65 0 13 4.5 25 12 35l-7 30 32-10c10.5 6 23.5 9.5 35 9.5 40 0 72-29 72-64.5S150 34 110 34z" fill="#25D366" stroke="#1B1717" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M86 70c-1.5-3.5-3-3.6-4.4-3.7h-3.8c-1.3 0-3.5.5-5.3 2.5s-7 6.8-7 16.6 7.1 19.2 8.1 20.5 13.9 22.3 34.3 30.3c17 6.7 20.4 5.4 24.1 5 3.7-.4 11.8-4.8 13.5-9.5s1.7-8.6 1.2-9.5c-.5-.9-1.9-1.4-4-2.4l-13.6-6.5c-1.8-.7-3.1-.9-4.5 1l-6.2 7.8c-1.1 1.3-2.3 1.5-4.2.5s-8.2-3-15.6-9.6c-5.8-5.1-9.7-11.5-10.8-13.4-1.1-2 .1-3 .9-4l2.9-3.4c1-1.1 1.3-1.9 1.9-3.2.6-1.3.3-2.4-.2-3.4L86 70z" fill="#fff"/>
+              <circle cx="96" cy="102" r="5" fill="#1B1717"/><circle cx="124" cy="102" r="5" fill="#1B1717"/>
+              <path d="M100 114q10 9 20 0" stroke="#1B1717" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="86" cy="112" r="4.5" fill="#FA7447" opacity=".7"/><circle cx="134" cy="112" r="4.5" fill="#FA7447" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="contact-copy">
+            <p class="kicker reveal" data-i18n="contactKicker">Official Contact</p>
+            <h2 class="contact-title reveal" id="contactTitle" data-delay="60" data-i18n-html="contactTitle">Say hello to <em>Susan School</em></h2>
+            <p class="contact-text reveal" data-delay="120" data-i18n="contactText">Questions about our books or collaborations? Message us on WhatsApp!</p>
+            <p class="contact-person reveal" data-delay="150"><span data-i18n="contactPerson">Official contact person</span></p>
+            <a class="contact-phone reveal" data-delay="170" href="tel:+6281390309438" aria-label="Call Susan School at +62 813-9030-9438" data-i18n-aria="contactPhoneAria">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.2l1.6 4.3-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.3 1.6v2.2c0 1.4-1.1 2.6-2.5 2.5C10.6 19.3 4.7 13.4 4.1 6c-.1-1.4 1.1-2.5 2.5-2.5z" fill="#FDDE56" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span>+62 813-9030-9438</span>
+            </a>
+            <div class="contact-actions reveal" data-delay="210">
+              <a class="btn btn-whatsapp magnetic-btn" href="https://wa.me/6281390309438" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Susan School at +62 813-9030-9438" data-i18n-aria="waAria"><svg class="wa-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.4.7 4.7 1.9 6.7L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.9S23.2 3 16 3z" fill="#fff" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/><path d="M12.3 9.6c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.4 6.8 6 3.4 1.3 4.1 1.1 4.8 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7l-1.4-3.2z" fill="#25D366" stroke="#1B1717" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="waBtn">Chat on WhatsApp</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -616,6 +647,12 @@
         </ul>
         <p class="footer-note" data-i18n="footerNote">Amazon KDP is the international storefront for the English Edition.</p>
       </div>
+      <div class="footer-col footer-contact">
+        <h3 data-i18n="contactKicker">Official Contact</h3>
+        <p class="footer-contact-person" data-i18n="contactPerson">Official contact person</p>
+        <a class="footer-phone" href="tel:+6281390309438" aria-label="Call Susan School at +62 813-9030-9438" data-i18n-aria="contactPhoneAria">&#128222; <span>+62 813-9030-9438</span></a>
+        <a class="btn btn-whatsapp btn-sm magnetic-btn footer-wa" href="https://wa.me/6281390309438" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Susan School at +62 813-9030-9438" data-i18n-aria="waAria"><svg class="wa-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.4.7 4.7 1.9 6.7L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.9S23.2 3 16 3z" fill="#fff" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/><path d="M12.3 9.6c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.4 6.8 6 3.4 1.3 4.1 1.1 4.8 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7l-1.4-3.2z" fill="#25D366" stroke="#1B1717" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="waBtn">Chat on WhatsApp</span></a>
+      </div>
     </div>
     <div class="container footer-bottom">
       <p data-i18n-html="footerCopy">© <span id="year">2026</span> Susan School. Made with <span aria-hidden="true">💛</span><span class="sr-only">love</span> for families.</p>
@@ -633,6 +670,6 @@
     </svg>
   </button>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
