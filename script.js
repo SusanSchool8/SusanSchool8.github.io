@@ -1,98 +1,156 @@
-/* =========================================================
-   Susan School — Editorial Website Interactions & i18n (v5)
-   ========================================================= */
-
+/* ==========================================================================
+   Susan School v6 — Clean Editorial Interactivity & Bilingual Engine
+   - Default EN with EN | ID toggle + automatic social ad poster swap
+   - Studio Product Spotlight switcher (Milo / Happy Garden)
+   - Full articles.js Daily Parenting Library + Reader Modal
+   - Accessible sticky header, dropdown, mobile drawer, scroll reveal, back-to-top
+   - Refined editorial transitions only
+   ========================================================================== */
 (function () {
   "use strict";
 
-  /* Configurable Product & Store URLs */
-  var PRODUCT_URLS = {
-    storeLynk: "https://lynk.id/susan_school",
-    miloLynk: "https://lynk.id/susan_school/j3yjdjl6pkxy",
-    gardenLynk: "https://lynk.id/susan_school/7271j1jg876r",
-    whatsapp: "https://wa.me/6281390309438"
+  var BOOKS_DATA = {
+    milo: {
+      url: "https://lynk.id/susan_school/j3yjdjl6pkxy",
+      posterEn: "assets/poster-milo.jpg",
+      posterId: "assets/poster-milo-id.jpg",
+      altEn: "Milo's Family Picnic Day — Official Book Poster",
+      altId: "Hari Piknik Keluarga Milo — Poster Resmi Buku"
+    },
+    garden: {
+      url: "https://lynk.id/susan_school/7271j1jg876r",
+      posterEn: "assets/poster-garden.jpg",
+      posterId: "assets/poster-garden-id.jpg",
+      altEn: "Trace & Color: Happy Garden Adventure — Official Book Poster",
+      altId: "Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria — Poster Resmi Buku"
+    }
   };
 
-  /* Bilingual Dictionary (EN default, ID toggle) */
   var I18N = {
     en: {
       pageTitle: "Susan School — Early Childhood Storybooks & Activity Books",
+      a11y: { skip: "Skip to main content" },
+      brand: { sub: "EARLY CHILDHOOD PRESS" },
+      announcement: {
+        text: "FREE DIGITAL EDITIONS ON LYNK.ID · ENGLISH PAPERBACKS PREPARING FOR AMAZON KDP",
+        link: "Visit Store →"
+      },
       nav: {
         catalog: "Catalog",
         library: "Library",
         about: "About",
         contact: "Contact",
         cta: "Explore Free Books",
-        editionsLabel: "EDITIONS",
         dropdown: {
           allKicker: "COLLECTION",
           allTitle: "All Books & Editions",
           idKicker: "INDONESIAN EDITION · FREE",
-          idTitle: "Lynk.id Digital Store",
+          idTitle: "Lynk.id Digital Store ↗",
           enKicker: "ENGLISH EDITION · KDP",
           enTitle: "Amazon KDP (Coming Soon)"
         }
       },
       common: {
-        free: "FREE",
+        freeBadge: "LYNK.ID (ID) · FREE",
+        kdpSoon: "Amazon KDP (EN) · Paid Soon",
         top: "Top",
         readArticle: "Read Full Article",
-        readShort: "Read",
+        readShort: "Read Article →",
         todayBadge: "TODAY'S PARENTING READ",
         editorNoteLabel: "EDITORIAL NOTE",
+        editorNoteQuote:
+          "Small, unhurried moments with a picture book and crayons build warmer memories than any screen ever could.",
         articlesCountSingular: "1 article archived",
         articlesCountPlural: "{n} articles archived"
       },
       hero: {
-        kicker: "EARLY CHILDHOOD PUBLISHING · ID & EN",
-        title: "Joyful books for <em>screen-free</em> family moments.",
-        subtitle:
-          "Warm storybooks and gentle activity books thoughtfully crafted for parents and little learners ages 3–6—sparking curiosity through drawing, coloring, line tracing, and shared reading.",
-        primaryCta: "Get Free Books on Lynk.id",
-        secondaryCta: "Browse Library",
-        note: "Launch edition available free on Lynk.id · English editions preparing for Amazon KDP",
-        poster1Tag: "Storybook · Ages 4–6",
-        poster2Tag: "Activity Book · Ages 3–5"
+        kicker: "CURATED FOR PARENTS · AGES 3–6",
+        display: "STORIES<br />THAT SPARK<br /><em>JOYFUL</em> MINDS",
+        scrollCue: "Explore Editions",
+        posterBadge: "FREE ON LYNK.ID · 01 & 02",
+        noteKicker: "EDITION 2026 · BILINGUAL PRESS",
+        subhead: "Thoughtful books for parents who value <em>warmth</em>.",
+        lead:
+          "Heartwarming storybooks and playful activity books designed to nurture curiosity, fine-motor confidence, and calm, screen-free family rituals.",
+        primaryCta: "Download Free on Lynk.id",
+        secondaryCta: "Read Today's Parenting Note →"
       },
-      trust: {
-        t1Title: "Screen-Free Play",
-        t1Desc: "Calm, hands-on curiosity away from gadgets",
-        t2Title: "Bilingual Editions",
-        t2Desc: "Crafted in both Indonesian & English",
-        t3Title: "Warm Family Bonding",
-        t3Desc: "Stories & prompts meant to be shared together",
-        t4Title: "Print & Digital Ready",
-        t4Desc: "Instant printable PDFs & global KDP editions"
+      pillars: {
+        p1Title: "SCREEN-FREE FAMILY RITUALS",
+        p1Desc: "Warm illustrated stories & printable creative play",
+        p2Title: "CRAFTED FOR AGES 3–6",
+        p2Desc: "Early reading, line tracing, drawing & coloring",
+        p3Title: "FREE DIGITAL · KDP UPCOMING",
+        p3Desc: "Instant Rp0 download on Lynk.id · Amazon KDP in preparation"
       },
       catalog: {
-        kicker: "CURATED CATALOG",
-        title: "Our Launch <em>Collection</em>",
-        lead: "Every title begins with a gentle pace, clear illustrations, and practical activities parents can enjoy alongside their children. Download our Indonesian launch editions free on Lynk.id.",
-        freeBadge: "FREE · GRATIS",
-        specFocus: "Focus",
-        specEditions: "Editions",
-        getFreeLynk: "Download Free on Lynk.id (ID)",
-        kdpNote: "Amazon KDP (EN) · Preparing Launch",
-        p1Type: "STORYBOOK & ACTIVITIES",
-        p1Age: "Ages 4–6 · 16 Pages",
-        p1Title: "Milo's Family Picnic Day",
-        p1Desc:
-          "When sudden rain interrupts a planned picnic, little otter Milo and his family turn their living room into a cozy indoor tent adventure. Includes interactive prompts for warm, screen-free read-aloud time.",
-        p1Focus: "Early reading, family warmth & imagination",
-        p1Editions: "Indonesian PDF (Lynk.id) · English Kindle eBook (KDP)",
-        p2Type: "TRACING & COLORING",
-        p2Age: "Ages 3–5 · 40 Pages",
-        p2Title: "Trace & Color: Happy Garden Adventure",
-        p2Desc:
-          "A cheerful pre-writing companion filled with smiling bees, sunflowers, butterflies, and garden friends. Designed with thick, bold outlines and one calm activity per page to nurture fine motor confidence.",
-        p2Focus: "Line tracing, coloring & fine motor skills",
-        p2Editions: "Indonesian PDF (Lynk.id) · English Paperback (KDP)"
+        kicker: "CURATED COLLECTION",
+        title: "Studio <em>Editions</em> for Home",
+        miloShort: "Milo's Family Picnic",
+        gardenShort: "Happy Garden Adventure",
+        visitStore: "All Lynk.id Releases",
+        allLabel: "COMPLETE CATALOG · AVAILABLE FREE NOW"
+      },
+      editions: {
+        lynkKicker: "INDONESIAN DIGITAL · LYNK.ID",
+        lynkPrice: "FREE / Rp0",
+        lynkNote: "Instant PDF download · Ready to print at home",
+        kdpKicker: "ENGLISH EDITION · AMAZON KDP",
+        kdpPrice: "Paid Global Edition",
+        kdpNote: "Paid English paperback & Kindle edition preparing for Amazon KDP"
+      },
+      books: {
+        milo: {
+          meta: "EDITION 01 · STORYBOOK + ACTIVITIES",
+          cardMeta: "STORYBOOK + ACTIVITIES · AGES 4–6",
+          title: "Milo's Family Picnic Day",
+          desc:
+            "A heartwarming illustrated family story paired with gentle hands-on activities—designed to spark joyful read-aloud conversations and cozy screen-free weekends.",
+          shortDesc:
+            "A sunny family picnic story paired with playful coloring and drawing pages that turn storytime into warm family bonding.",
+          pill1: "AGES 4–6",
+          pill2: "STORYBOOK + ACTIVITIES",
+          pill3: "PRINTABLE PDF",
+          pill4: "SCREEN-FREE",
+          ben1Title: "Warm Read-Aloud Story",
+          ben1Sub: "Gentle family values & early vocabulary",
+          ben2Title: "Creative Play Pages",
+          ben2Sub: "Coloring & guided drawing prompts",
+          cta: "Get Free on Lynk.id"
+        },
+        garden: {
+          meta: "EDITION 02 · ACTIVITY BOOK",
+          cardMeta: "ACTIVITY BOOK · AGES 3–5",
+          title: "Trace & Color: Happy Garden Adventure",
+          desc:
+            "A cheerful garden-themed activity book with big friendly illustrations, gentle line-tracing paths, and coloring pages that build confident early pencil control.",
+          shortDesc:
+            "Cheerful garden paths, big friendly shapes, and gentle line-tracing exercises built to strengthen pencil control and creative joy.",
+          pill1: "AGES 3–5",
+          pill2: "ACTIVITY BOOK",
+          pill3: "LINE TRACING & COLORING",
+          pill4: "PRINTABLE PDF",
+          ben1Title: "Fine-Motor Confidence",
+          ben1Sub: "Gentle tracing lines sized for small hands",
+          ben2Title: "Joyful Garden Scenes",
+          ben2Sub: "Friendly nature art ready for crayons",
+          cta: "Get Free on Lynk.id"
+        }
+      },
+      craft: {
+        c1Title: "Gentle Storytelling",
+        c1Desc: "Warm, reassuring narratives crafted for bedtime reading and meaningful parent-child talks.",
+        c2Title: "Fine-Motor Play",
+        c2Desc: "Thoughtful line tracing, drawing, and coloring spaces sized for small hands ages 3–6.",
+        c3Title: "Global Bilingual Vision",
+        c3Desc: "Free Indonesian digital editions on Lynk.id today, with English editions preparing for Amazon KDP."
       },
       library: {
         kicker: "DAILY PARENTING JOURNAL",
-        title: "Parenting Notes &amp; <em>The Library</em>",
-        lead: "A fresh, practical parenting read published every day—and archived neatly in our Library so families can revisit gentle habits, reading ideas, and screen-free play anytime.",
-        archiveTitle: "Library Archive"
+        title: "The Parenting <em>Library</em>",
+        intro:
+          "Fresh, practical early childhood notes published daily—built to inspire calm, joyful learning habits at home.",
+        archiveLabel: "LIBRARY ARCHIVE"
       },
       about: {
         kicker: "ABOUT SUSAN SCHOOL",
@@ -104,7 +162,8 @@
       contact: {
         kicker: "OFFICIAL CONTACT",
         title: "Speak with Susan School",
-        desc: "Questions about our books, printable editions, school collaborations, or upcoming releases? Reach our official contact person directly on WhatsApp.",
+        desc:
+          "Questions about our books, printable editions, school collaborations, or upcoming releases? Reach our official contact person directly on WhatsApp.",
         phoneLabel: "Official WhatsApp & Phone",
         waCta: "Chat via WhatsApp",
         lynkCta: "Visit Lynk.id Store"
@@ -119,84 +178,131 @@
         crafted: "Published for families in English & Bahasa Indonesia."
       }
     },
+
     id: {
       pageTitle: "Susan School — Buku Cerita & Buku Aktivitas Anak Usia Dini",
+      a11y: { skip: "Lompat ke konten utama" },
+      brand: { sub: "PENERBIT ANAK USIA DINI" },
+      announcement: {
+        text: "EDISI DIGITAL GRATIS DI LYNK.ID · EDISI INGGRIS DALAM PERSIAPAN UNTUK AMAZON KDP",
+        link: "Kunjungi Toko →"
+      },
       nav: {
         catalog: "Katalog",
         library: "Perpustakaan",
         about: "Tentang",
         contact: "Kontak",
         cta: "Lihat Buku Gratis",
-        editionsLabel: "EDISI",
         dropdown: {
           allKicker: "KOLEKSI",
           allTitle: "Semua Buku & Edisi",
           idKicker: "EDISI INDONESIA · GRATIS",
-          idTitle: "Toko Digital Lynk.id",
+          idTitle: "Toko Digital Lynk.id ↗",
           enKicker: "EDISI INGGRIS · KDP",
           enTitle: "Amazon KDP (Segera Hadir)"
         }
       },
       common: {
-        free: "GRATIS",
+        freeBadge: "LYNK.ID (ID) · GRATIS",
+        kdpSoon: "Amazon KDP (EN) · Berbayar Segera",
         top: "Atas",
         readArticle: "Baca Artikel Lengkap",
-        readShort: "Baca",
+        readShort: "Baca Artikel →",
         todayBadge: "BACAAN PARENTING HARI INI",
         editorNoteLabel: "CATATAN REDAKSI",
+        editorNoteQuote:
+          "Momen hangat tanpa terburu-buru bersama buku cerita dan krayon menciptakan kenangan yang jauh lebih indah dari layar gawai.",
         articlesCountSingular: "1 artikel tersimpan",
         articlesCountPlural: "{n} artikel tersimpan"
       },
       hero: {
-        kicker: "PENERBIT PENDIDIKAN ANAK USIA DINI · ID & EN",
-        title: "Buku hangat untuk momen keluarga <em>bebas gadget</em>.",
-        subtitle:
-          "Buku cerita penuh makna dan buku aktivitas lembut yang dirancang khusus untuk orang tua dan buah hati usia 3–6 tahun—menumbuhkan rasa ingin tahu lewat menggambar, mewarnai, menarik garis, dan membaca bersama.",
+        kicker: "KHUSUS UNTUK ORANG TUA · USIA 3–6 TAHUN",
+        display: "CERITA<br />YANG MENUMBUHKAN<br /><em>KECERIAAN</em>",
+        scrollCue: "Lihat Koleksi",
+        posterBadge: "GRATIS DI LYNK.ID · 01 & 02",
+        noteKicker: "EDISI 2026 · PENERBIT BILINGUAL",
+        subhead: "Buku pilihan untuk orang tua yang menghargai <em>kehangatan</em>.",
+        lead:
+          "Buku cerita hangat dan buku aktivitas kreatif untuk menumbuhkan rasa ingin tahu, motorik halus, dan momen kebersamaan keluarga bebas gadget.",
         primaryCta: "Unduh Gratis di Lynk.id",
-        secondaryCta: "Jelajahi Perpustakaan",
-        note: "Edisi peluncuran tersedia gratis di Lynk.id · Edisi Inggris segera hadir di Amazon KDP",
-        poster1Tag: "Buku Cerita · Usia 4–6",
-        poster2Tag: "Buku Aktivitas · Usia 3–5"
+        secondaryCta: "Baca Catatan Parenting Hari Ini →"
       },
-      trust: {
-        t1Title: "Bebas Gadget",
-        t1Desc: "Aktivitas tenang dan kreatif tanpa layar",
-        t2Title: "2 Bahasa ID & EN",
-        t2Desc: "Tersedia dalam Bahasa Indonesia & Inggris",
-        t3Title: "Pendekatan Keluarga Hangat",
-        t3Desc: "Cerita dan aktivitas untuk dinikmati bersama",
-        t4Title: "Siap Cetak & Digital",
-        t4Desc: "PDF siap cetak & edisi global Amazon KDP"
+      pillars: {
+        p1Title: "KEBERSAMAAN BEBAS GADGET",
+        p1Desc: "Cerita bergambar hangat & aktivitas cetak di rumah",
+        p2Title: "DIRANCANG USIA 3–6 TAHUN",
+        p2Desc: "Literasi dini, menarik garis, menggambar & mewarnai",
+        p3Title: "DIGITAL GRATIS · KDP SEGERA",
+        p3Desc: "Unduh langsung Rp0 di Lynk.id · Edisi Inggris ke Amazon KDP"
       },
       catalog: {
-        kicker: "KATALOG PILIHAN",
-        title: "Koleksi <em>Perdana</em> Kami",
-        lead: "Setiap judul dirancang dengan ritme lembut, ilustrasi bersih, dan aktivitas praktis agar orang tua bisa mendampingi anak belajar sambil bermain. Unduh edisi perdana Bahasa Indonesia secara gratis di Lynk.id.",
-        freeBadge: "GRATIS · FREE",
-        specFocus: "Fokus",
-        specEditions: "Edisi",
-        getFreeLynk: "Unduh Gratis di Lynk.id (ID)",
-        kdpNote: "Amazon KDP (EN) · Persiapan Rilis",
-        p1Type: "BUKU CERITA & AKTIVITAS",
-        p1Age: "Usia 4–6 Tahun · 16 Halaman",
-        p1Title: "Hari Piknik Keluarga Milo",
-        p1Desc:
-          "Saat hujan mendadak membatalkan piknik, berang-berang kecil Milo dan keluarganya menyulap ruang tamu menjadi petualangan tenda yang hangat. Dilengkapi aktivitas interaktif untuk bonding seru bebas gadget.",
-        p1Focus: "Literasi dini, kehangatan keluarga & imajinasi",
-        p1Editions: "PDF Indonesia (Lynk.id) · Kindle eBook Inggris (KDP)",
-        p2Type: "MEWARNAI & MENARIK GARIS",
-        p2Age: "Usia 3–5 Tahun · 40 Halaman",
-        p2Title: "Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria",
-        p2Desc:
-          "Teman pra-menulis yang ceria penuh lebah tersenyum, bunga matahari, kupu-kupu, dan sahabat kebun. Garis tebal dan jelas dengan satu aktivitas per halaman untuk melatih percaya diri motorik halus anak.",
-        p2Focus: "Menarik garis, mewarnai & motorik halus",
-        p2Editions: "PDF Indonesia (Lynk.id) · Paperback Inggris (KDP)"
+        kicker: "KOLEKSI PILIHAN",
+        title: "Edisi <em>Studio</em> untuk Keluarga",
+        miloShort: "Hari Piknik Keluarga Milo",
+        gardenShort: "Petualangan Kebun Ceria",
+        visitStore: "Semua Rilis Lynk.id",
+        allLabel: "KATALOG LENGKAP · TERSEDIA GRATIS SEKARANG"
+      },
+      editions: {
+        lynkKicker: "DIGITAL INDONESIA · LYNK.ID",
+        lynkPrice: "GRATIS / Rp0",
+        lynkNote: "Unduh PDF langsung · Siap cetak di rumah",
+        kdpKicker: "EDISI INGGRIS · AMAZON KDP",
+        kdpPrice: "Edisi Global Berbayar",
+        kdpNote: "Edisi berbayar bahasa Inggris (Paperback & Kindle) sedang disiapkan di Amazon KDP"
+      },
+      books: {
+        milo: {
+          meta: "EDISI 01 · BUKU CERITA + AKTIVITAS",
+          cardMeta: "BUKU CERITA + AKTIVITAS · USIA 4–6 TAHUN",
+          title: "Hari Piknik Keluarga Milo",
+          desc:
+            "Kisah piknik keluarga yang hangat dipadukan dengan halaman aktivitas lembut—dirancang untuk menghidupkan obrolan seru dan akhir pekan bebas gadget.",
+          shortDesc:
+            "Kisah piknik keluarga yang ceria lengkap dengan halaman mewarnai dan menggambar untuk mempererat kebersamaan keluarga.",
+          pill1: "USIA 4–6 TAHUN",
+          pill2: "BUKU CERITA + AKTIVITAS",
+          pill3: "PDF SIAP CETAK",
+          pill4: "BEBAS GADGET",
+          ben1Title: "Cerita Hangat Dibaca Bersama",
+          ben1Sub: "Nilai keluarga lembut & kosakata dini",
+          ben2Title: "Halaman Bermain Kreatif",
+          ben2Sub: "Aktivitas mewarnai & menggambar terarah",
+          cta: "Unduh Gratis di Lynk.id"
+        },
+        garden: {
+          meta: "EDISI 02 · BUKU AKTIVITAS",
+          cardMeta: "BUKU AKTIVITAS · USIA 3–5 TAHUN",
+          title: "Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria",
+          desc:
+            "Buku aktivitas bertema kebun ceria dengan ilustrasi ramah anak, jalur menarik garis yang lembut, dan halaman mewarnai untuk melatih kontrol pensil si kecil.",
+          shortDesc:
+            "Jalur kebun yang ceria, bentuk besar yang ramah anak, dan latihan menarik garis untuk melatih motorik halus dengan gembira.",
+          pill1: "USIA 3–5 TAHUN",
+          pill2: "BUKU AKTIVITAS",
+          pill3: "MENARIK GARIS & MEWARNAI",
+          pill4: "PDF SIAP CETAK",
+          ben1Title: "Percaya Diri Motorik Halus",
+          ben1Sub: "Garis latihan lembut untuk tangan kecil",
+          ben2Title: "Ilustrasi Kebun yang Ceria",
+          ben2Sub: "Gambar alam ramah anak siap diwarnai",
+          cta: "Unduh Gratis di Lynk.id"
+        }
+      },
+      craft: {
+        c1Title: "Cerita yang Lembut",
+        c1Desc: "Narasi hangat dan menenangkan untuk waktu membaca sebelum tidur dan obrolan penuh makna.",
+        c2Title: "Latihan Motorik Halus",
+        c2Desc: "Ruang menarik garis, menggambar, dan mewarnai yang pas untuk tangan anak usia 3–6 tahun.",
+        c3Title: "Visi Bilingual Global",
+        c3Desc: "Edisi digital Indonesia gratis di Lynk.id hari ini, dengan edisi Inggris dalam persiapan menuju Amazon KDP."
       },
       library: {
-        kicker: "BERITA PARENTING HARIAN",
-        title: "Catatan Parenting &amp; <em>Perpustakaan</em>",
-        lead: "Artikel parenting praktis terbit setiap hari dan tersimpan rapi di Daftar Perpustakaan agar orang tua dapat membaca ulang tips kebiasaan baik, literasi dini, dan bermain bebas gadget kapan saja.",
-        archiveTitle: "Daftar Perpustakaan"
+        kicker: "JURNAL PARENTING HARIAN",
+        title: "Perpustakaan <em>Parenting</em>",
+        intro:
+          "Catatan praktis pendidikan anak usia dini yang terbit setiap hari—mendukung kebiasaan belajar yang hangat dan ceria di rumah.",
+        archiveLabel: "ARSIP PERPUSTAKAAN"
       },
       about: {
         kicker: "TENTANG SUSAN SCHOOL",
@@ -208,7 +314,8 @@
       contact: {
         kicker: "KONTAK RESMI",
         title: "Hubungi Susan School",
-        desc: "Ada pertanyaan seputar buku kami, edisi cetak, kerja sama sekolah, atau rilis terbaru? Hubungi contact person resmi kami langsung melalui WhatsApp.",
+        desc:
+          "Ada pertanyaan seputar buku kami, edisi cetak, kerja sama sekolah, atau rilis terbaru? Hubungi contact person resmi kami langsung melalui WhatsApp.",
         phoneLabel: "WhatsApp & Telepon Resmi",
         waCta: "Chat via WhatsApp",
         lynkCta: "Kunjungi Toko Lynk.id"
@@ -226,30 +333,35 @@
   };
 
   /* State */
-  var currentLang = document.documentElement.getAttribute("data-lang") === "id" ? "id" : "en";
+  var currentLang = "en";
+  var activeBookKey = "milo";
   var activeArticleId = null;
 
   function lookup(obj, path) {
-    return path.split(".").reduce(function (acc, key) {
-      return acc && acc[key] !== undefined ? acc[key] : null;
-    }, obj);
+    if (!path) return null;
+    var parts = path.split(".");
+    var cur = obj;
+    for (var i = 0; i < parts.length; i++) {
+      if (cur == null || typeof cur !== "object") return null;
+      cur = cur[parts[i]];
+    }
+    return typeof cur === "string" ? cur : null;
   }
 
   function escapeHtml(str) {
-    return String(str)
+    return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function formatDate(isoDate, lang) {
-    if (!isoDate) return "";
-    var parts = isoDate.split("-");
-    if (parts.length !== 3) return isoDate;
-    var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     try {
-      return date.toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
+      var d = new Date(isoDate + "T00:00:00");
+      if (isNaN(d.getTime())) return isoDate;
+      return d.toLocaleDateString(lang === "id" ? "id-ID" : "en-US", {
         day: "numeric",
         month: "long",
         year: "numeric"
@@ -267,7 +379,58 @@
     return list;
   }
 
-  /* Apply Language */
+  /* Update Studio Product Spotlight for Active Book + Current Language */
+  function renderBookSpotlight(bookKey) {
+    activeBookKey = BOOKS_DATA[bookKey] ? bookKey : "milo";
+    var data = BOOKS_DATA[activeBookKey];
+    var copy = I18N[currentLang].books[activeBookKey];
+
+    var img = document.getElementById("spotlightPosterImg");
+    if (img) {
+      img.setAttribute("data-src-en", data.posterEn);
+      img.setAttribute("data-src-id", data.posterId);
+      img.setAttribute("src", currentLang === "id" ? data.posterId : data.posterEn);
+      img.setAttribute("alt", currentLang === "id" ? data.altId : data.altEn);
+    }
+
+    var map = {
+      spotlightMeta: copy.meta,
+      spotlightTitle: copy.title,
+      spotlightDesc: copy.desc,
+      spotlightBen1Title: copy.ben1Title,
+      spotlightBen1Sub: copy.ben1Sub,
+      spotlightBen2Title: copy.ben2Title,
+      spotlightBen2Sub: copy.ben2Sub,
+      spotlightCtaText: copy.cta
+    };
+
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = map[id];
+    });
+
+    var pillsWrap = document.getElementById("spotlightPills");
+    if (pillsWrap) {
+      pillsWrap.innerHTML = [copy.pill1, copy.pill2, copy.pill3, copy.pill4]
+        .map(function (p) {
+          return '<span class="feature-pill">' + escapeHtml(p) + "</span>";
+        })
+        .join("");
+    }
+
+    var ctaLink = document.getElementById("spotlightCtaLink");
+    if (ctaLink) {
+      ctaLink.setAttribute("href", data.url);
+    }
+
+    document.querySelectorAll("[data-book-tab]").forEach(function (btn) {
+      var isActive = btn.getAttribute("data-book-tab") === activeBookKey;
+      btn.classList.toggle("is-active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+  }
+
+  /* Apply Language Across Entire Site */
   function applyLanguage(lang) {
     currentLang = lang === "id" ? "id" : "en";
     document.documentElement.lang = currentLang;
@@ -275,7 +438,7 @@
     try {
       localStorage.setItem("susan-school-lang", currentLang);
     } catch (e) {
-      /* ignore storage restrictions */
+      /* ignore storage errors */
     }
 
     var dict = I18N[currentLang];
@@ -291,7 +454,7 @@
       if (val !== null) el.innerHTML = val;
     });
 
-    /* Swap bilingual social ad posters */
+    /* Swap all bilingual social media ad posters */
     document.querySelectorAll("img[data-src-en][data-src-id]").forEach(function (img) {
       var target = currentLang === "id" ? img.getAttribute("data-src-id") : img.getAttribute("data-src-en");
       if (target && img.getAttribute("src") !== target) {
@@ -299,13 +462,14 @@
       }
     });
 
-    /* Sync all EN/ID toggle buttons */
+    /* Sync EN | ID toggle buttons */
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       var isActive = btn.getAttribute("data-lang-btn") === currentLang;
       btn.classList.toggle("is-active", isActive);
       btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     });
 
+    renderBookSpotlight(activeBookKey);
     renderLibrary();
     if (activeArticleId) {
       renderModalContent(activeArticleId);
@@ -320,13 +484,13 @@
     if (!featuredMount || !archiveMount) return;
 
     var articles = getSortedArticles();
-    var dict = I18N[currentLang].common;
+    var common = I18N[currentLang].common;
 
     if (archiveCount) {
       archiveCount.textContent =
         articles.length === 1
-          ? dict.articlesCountSingular
-          : dict.articlesCountPlural.replace("{n}", String(articles.length));
+          ? common.articlesCountSingular
+          : common.articlesCountPlural.replace("{n}", String(articles.length));
     }
 
     if (!articles.length) {
@@ -336,240 +500,208 @@
     }
 
     var latest = articles[0];
-    var latestBody = (latest.body && latest.body[currentLang]) || [];
-    var tipBlock = latestBody.find(function (b) {
-      return b.type === "tip";
-    });
-    var noteText = tipBlock ? tipBlock.text : latest.summary[currentLang];
-
     featuredMount.innerHTML =
-      '<article class="featured-article-card spotlight-card">' +
-      '  <div>' +
-      '    <div class="featured-badges">' +
-      '      <span class="today-pill">' + escapeHtml(dict.todayBadge) + "</span>" +
-      '      <span class="article-meta-text">' +
-             escapeHtml(formatDate(latest.date, currentLang)) +
-             " · " +
-             escapeHtml(latest.category[currentLang]) +
-             " · " +
-             escapeHtml(latest.readTime[currentLang]) +
-      "      </span>" +
-      "    </div>" +
-      '    <h3 class="featured-article-title">' + escapeHtml(latest.title[currentLang]) + "</h3>" +
-      '    <p class="featured-article-summary">' + escapeHtml(latest.summary[currentLang]) + "</p>" +
-      '    <button type="button" class="btn btn-primary magnetic" data-open-article="' + escapeHtml(latest.id) + '">' +
-      "      <span>" + escapeHtml(dict.readArticle) + "</span>" +
-      '      <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">' +
-      '        <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />' +
-      "      </svg>" +
-      "    </button>" +
-      "  </div>" +
-      '  <aside class="featured-aside">' +
-      '    <p class="featured-aside-label">' + escapeHtml(dict.editorNoteLabel) + "</p>" +
-      '    <p class="featured-aside-quote">“' + escapeHtml(noteText) + '”</p>' +
-      "  </aside>" +
+      '<article class="featured-article-card">' +
+        '<div>' +
+          '<div class="featured-kicker-row">' +
+            '<span class="today-badge">' + escapeHtml(common.todayBadge) + "</span>" +
+            '<span class="article-meta-inline">' +
+              escapeHtml(latest.category[currentLang] || latest.category.en) +
+              " · " +
+              escapeHtml(formatDate(latest.date, currentLang)) +
+              " · " +
+              escapeHtml(latest.readTime[currentLang] || latest.readTime.en) +
+            "</span>" +
+          "</div>" +
+          '<h3 class="featured-article-title">' + escapeHtml(latest.title[currentLang] || latest.title.en) + "</h3>" +
+          '<p class="featured-article-summary">' + escapeHtml(latest.summary[currentLang] || latest.summary.en) + "</p>" +
+          '<button type="button" class="btn btn-dark" data-open-article="' + escapeHtml(latest.id) + '">' +
+            escapeHtml(common.readArticle) + " →" +
+          "</button>" +
+        "</div>" +
+        '<div class="featured-editorial-box">' +
+          '<p class="featured-editorial-label">' + escapeHtml(common.editorNoteLabel) + "</p>" +
+          '<p class="featured-editorial-quote">“' + escapeHtml(common.editorNoteQuote) + '”</p>' +
+        "</div>" +
       "</article>";
 
     archiveMount.innerHTML = articles
       .map(function (art) {
         return (
-          '<button type="button" class="archive-row" data-open-article="' + escapeHtml(art.id) + '">' +
-          '  <span class="archive-date">' + escapeHtml(formatDate(art.date, currentLang)) + "</span>" +
-          '  <span class="archive-row-main">' +
-          '    <span class="archive-row-cat">' + escapeHtml(art.category[currentLang]) + " · " + escapeHtml(art.readTime[currentLang]) + "</span>" +
-          '    <span class="archive-row-title">' + escapeHtml(art.title[currentLang]) + "</span>" +
-          '    <span class="archive-row-excerpt">' + escapeHtml(art.summary[currentLang]) + "</span>" +
-          "  </span>" +
-          '  <span class="archive-row-cta">' +
-          "    <span>" + escapeHtml(dict.readShort) + "</span>" +
-          '    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">' +
-          '      <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />' +
-          "    </svg>" +
-          "  </span>" +
-          "</button>"
+          '<article class="archive-card">' +
+            "<div>" +
+              '<p class="archive-card-meta">' +
+                escapeHtml(art.category[currentLang] || art.category.en) +
+                " · " +
+                escapeHtml(formatDate(art.date, currentLang)) +
+              "</p>" +
+              '<h4 class="archive-card-title">' + escapeHtml(art.title[currentLang] || art.title.en) + "</h4>" +
+              '<p class="archive-card-summary">' + escapeHtml(art.summary[currentLang] || art.summary.en) + "</p>" +
+            "</div>" +
+            '<button type="button" class="archive-read-btn" data-open-article="' + escapeHtml(art.id) + '">' +
+              escapeHtml(common.readShort) +
+            "</button>" +
+          "</article>"
         );
       })
       .join("");
-
-    bindSpotlightCards(featuredMount);
-    bindMagneticButtons(featuredMount);
   }
 
   /* Article Reader Modal */
-  var modalEl = document.getElementById("articleModal");
-  var modalMeta = document.getElementById("modalArticleMeta");
-  var modalTitle = document.getElementById("modalArticleTitle");
-  var modalSummary = document.getElementById("modalArticleSummary");
-  var modalBody = document.getElementById("modalArticleBody");
-
   function renderModalContent(articleId) {
     var articles = getSortedArticles();
-    var art = articles.find(function (a) {
-      return a.id === articleId;
-    });
-    if (!art || !modalTitle || !modalBody) return;
+    var art = null;
+    for (var i = 0; i < articles.length; i++) {
+      if (articles[i].id === articleId) {
+        art = articles[i];
+        break;
+      }
+    }
+    if (!art) return false;
 
-    modalMeta.textContent =
-      formatDate(art.date, currentLang) +
-      "  ·  " +
-      art.category[currentLang] +
-      "  ·  " +
-      art.readTime[currentLang];
-    modalTitle.textContent = art.title[currentLang];
-    modalSummary.textContent = art.summary[currentLang];
+    var catEl = document.getElementById("modalArticleCategory");
+    var dateEl = document.getElementById("modalArticleDate");
+    var readEl = document.getElementById("modalArticleReadTime");
+    var titleEl = document.getElementById("modalArticleTitle");
+    var sumEl = document.getElementById("modalArticleSummary");
+    var bodyEl = document.getElementById("modalArticleContent");
 
-    var blocks = (art.body && art.body[currentLang]) || [];
-    modalBody.innerHTML = blocks
-      .map(function (b) {
-        if (b.type === "h") return "<h4>" + escapeHtml(b.text) + "</h4>";
-        if (b.type === "list" && Array.isArray(b.items)) {
-          return (
-            "<ul>" +
-            b.items
-              .map(function (it) {
-                return "<li>" + escapeHtml(it) + "</li>";
-              })
-              .join("") +
-            "</ul>"
-          );
-        }
-        if (b.type === "tip") {
-          return '<div class="modal-article-tip">' + escapeHtml(b.text) + "</div>";
-        }
-        return "<p>" + escapeHtml(b.text) + "</p>";
-      })
-      .join("");
+    if (catEl) catEl.textContent = art.category[currentLang] || art.category.en;
+    if (dateEl) dateEl.textContent = formatDate(art.date, currentLang);
+    if (readEl) readEl.textContent = art.readTime[currentLang] || art.readTime.en;
+    if (titleEl) titleEl.textContent = art.title[currentLang] || art.title.en;
+    if (sumEl) sumEl.textContent = art.summary[currentLang] || art.summary.en;
+
+    if (bodyEl) {
+      var blocks = (art.body && (art.body[currentLang] || art.body.en)) || [];
+      bodyEl.innerHTML = blocks
+        .map(function (b) {
+          if (b.type === "h") return "<h3>" + escapeHtml(b.text) + "</h3>";
+          if (b.type === "tip") return '<div class="modal-tip">' + escapeHtml(b.text) + "</div>";
+          if (b.type === "list" && Array.isArray(b.items)) {
+            return (
+              "<ul>" +
+              b.items
+                .map(function (it) {
+                  return "<li>" + escapeHtml(it) + "</li>";
+                })
+                .join("") +
+              "</ul>"
+            );
+          }
+          return "<p>" + escapeHtml(b.text) + "</p>";
+        })
+        .join("");
+    }
+    return true;
   }
 
   function openArticleModal(articleId) {
-    if (!modalEl) return;
+    var modal = document.getElementById("articleModal");
+    if (!modal || !renderModalContent(articleId)) return;
     activeArticleId = articleId;
-    renderModalContent(articleId);
-    modalEl.classList.add("is-open");
-    modalEl.setAttribute("aria-hidden", "false");
+    modal.hidden = false;
     document.body.classList.add("modal-open");
-    var closeBtn = document.getElementById("articleModalClose");
+    var closeBtn = document.getElementById("modalCloseBtn");
     if (closeBtn) closeBtn.focus();
   }
 
   function closeArticleModal() {
-    if (!modalEl) return;
-    modalEl.classList.remove("is-open");
-    modalEl.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
+    var modal = document.getElementById("articleModal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
     activeArticleId = null;
+    document.body.classList.remove("modal-open");
   }
 
-  /* Bind Configurable Product Links */
-  function bindProductUrls() {
-    document.querySelectorAll("[data-product-link]").forEach(function (link) {
-      var key = link.getAttribute("data-product-link");
-      if (key && PRODUCT_URLS[key]) {
-        link.setAttribute("href", PRODUCT_URLS[key]);
+  /* Initialization */
+  document.addEventListener("DOMContentLoaded", function () {
+    /* Language Switcher */
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyLanguage(btn.getAttribute("data-lang-btn"));
+      });
+    });
+
+    /* Product Spotlight Tabs */
+    document.querySelectorAll("[data-book-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        renderBookSpotlight(btn.getAttribute("data-book-tab"));
+      });
+    });
+
+    /* Delegated Article Open Click */
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest("[data-open-article]");
+      if (trigger) {
+        openArticleModal(trigger.getAttribute("data-open-article"));
       }
     });
-  }
 
-  /* Effect 1: Magnetic Pill Buttons (Subtle Editorial Pull) */
-  function bindMagneticButtons(root) {
-    if (window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
-    (root || document).querySelectorAll(".magnetic").forEach(function (btn) {
-      if (btn.dataset.magneticBound) return;
-      btn.dataset.magneticBound = "1";
-      btn.addEventListener("mousemove", function (e) {
-        var rect = btn.getBoundingClientRect();
-        var dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-        var dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-        btn.style.transform = "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px)";
-      });
-      btn.addEventListener("mouseleave", function () {
-        btn.style.transform = "";
-      });
-    });
-  }
+    var closeBtn = document.getElementById("modalCloseBtn");
+    var backdrop = document.getElementById("modalBackdrop");
+    if (closeBtn) closeBtn.addEventListener("click", closeArticleModal);
+    if (backdrop) backdrop.addEventListener("click", closeArticleModal);
 
-  /* Effect 2: Subtle Warm Spotlight Card Glow */
-  function bindSpotlightCards(root) {
-    if (window.matchMedia("(hover: none)").matches) return;
-    (root || document).querySelectorAll(".spotlight-card").forEach(function (card) {
-      if (card.dataset.spotlightBound) return;
-      card.dataset.spotlightBound = "1";
-      card.addEventListener("mousemove", function (e) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty("--spot-x", e.clientX - rect.left + "px");
-        card.style.setProperty("--spot-y", e.clientY - rect.top + "px");
-        card.style.setProperty("--spot-opacity", "1");
+    /* Accessible Catalog Dropdown */
+    var dropdown = document.getElementById("catalogDropdown");
+    var dropdownBtn = document.getElementById("catalogDropdownBtn");
+    if (dropdown && dropdownBtn) {
+      dropdownBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = dropdown.classList.toggle("is-open");
+        dropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
       });
-      card.addEventListener("mouseleave", function () {
-        card.style.setProperty("--spot-opacity", "0");
+      document.addEventListener("click", function (e) {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove("is-open");
+          dropdownBtn.setAttribute("aria-expanded", "false");
+        }
       });
-    });
-  }
-
-  /* Effect 3: Gentle 3D Tilt Cards */
-  function bindTiltCards() {
-    if (window.matchMedia("(hover: none), (prefers-reduced-motion: reduce)").matches) return;
-    document.querySelectorAll(".tilt-card").forEach(function (card) {
-      var baseRotate = card.classList.contains("poster-float-back")
-        ? 4.2
-        : card.classList.contains("poster-float-front")
-        ? -3.2
-        : 0;
-
-      card.addEventListener("mousemove", function (e) {
-        var rect = card.getBoundingClientRect();
-        var px = (e.clientX - rect.left) / rect.width - 0.5;
-        var py = (e.clientY - rect.top) / rect.height - 0.5;
-        var rx = (-py * 5.5).toFixed(2);
-        var ry = (px * 5.5).toFixed(2);
-        card.style.transform =
-          "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) rotate(" + baseRotate + "deg) translateY(-4px)";
+      dropdown.querySelectorAll(".dropdown-item").forEach(function (item) {
+        item.addEventListener("click", function () {
+          dropdown.classList.remove("is-open");
+          dropdownBtn.setAttribute("aria-expanded", "false");
+        });
       });
-
-      card.addEventListener("mouseleave", function () {
-        card.style.transform = baseRotate ? "rotate(" + baseRotate + "deg)" : "";
-      });
-    });
-  }
-
-  /* Effect 4: Silky IntersectionObserver Scroll Reveal */
-  function initScrollReveal() {
-    var items = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      items.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
     }
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+    /* Mobile Navigation Drawer */
+    var mobileBtn = document.getElementById("mobileMenuBtn");
+    var mobileDrawer = document.getElementById("mobileDrawer");
+    if (mobileBtn && mobileDrawer) {
+      mobileBtn.addEventListener("click", function () {
+        var nextHidden = !mobileDrawer.hidden;
+        mobileDrawer.hidden = nextHidden;
+        mobileBtn.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+      });
+      mobileDrawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mobileDrawer.hidden = true;
+          mobileBtn.setAttribute("aria-expanded", "false");
         });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
-    );
+      });
+    }
 
-    items.forEach(function (el) {
-      observer.observe(el);
+    /* Escape Key Closes Modal & Dropdown */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeArticleModal();
+        if (dropdown && dropdownBtn) {
+          dropdown.classList.remove("is-open");
+          dropdownBtn.setAttribute("aria-expanded", "false");
+        }
+      }
     });
-  }
 
-  /* Effect 5 & 10: Minimalist Sticky Header + Floating Back-to-Top */
-  function initScrollChrome() {
+    /* Sticky Header & Back-to-Top Visibility */
     var header = document.getElementById("siteHeader");
     var backToTop = document.getElementById("backToTop");
-
     function onScroll() {
-      var y = window.scrollY || window.pageYOffset;
-      if (header) header.classList.toggle("is-scrolled", y > 24);
-      if (backToTop) backToTop.classList.toggle("is-visible", y > 460);
+      var y = window.scrollY || window.pageYOffset || 0;
+      if (header) header.classList.toggle("is-scrolled", y > 16);
+      if (backToTop) backToTop.classList.toggle("is-visible", y > 500);
     }
-
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
@@ -578,164 +710,43 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
-  }
 
-  /* Effect 7: Accessible Dropdown Menu + Mobile Drawer */
-  function initNavigation() {
-    var dropdown = document.getElementById("catalogDropdown");
-    var trigger = dropdown ? dropdown.querySelector(".dropdown-trigger") : null;
-
-    function setDropdown(open) {
-      if (!dropdown || !trigger) return;
-      dropdown.classList.toggle("is-open", open);
-      trigger.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    if (trigger) {
-      trigger.addEventListener("click", function (e) {
-        e.stopPropagation();
-        setDropdown(!dropdown.classList.contains("is-open"));
-      });
-      dropdown.addEventListener("mouseenter", function () {
-        if (window.matchMedia("(hover: hover)").matches) setDropdown(true);
-      });
-      dropdown.addEventListener("mouseleave", function () {
-        if (window.matchMedia("(hover: hover)").matches) setDropdown(false);
+    /* Subtle Scroll Reveal (with viewport-pass fallback so no section is ever left hidden) */
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    function revealVisible() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      revealEls.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top <= vh + 60) {
+          el.classList.add("is-visible");
+        }
       });
     }
-
-    document.addEventListener("click", function (e) {
-      if (dropdown && !dropdown.contains(e.target)) setDropdown(false);
-    });
-
-    /* Mobile drawer */
-    var drawer = document.getElementById("mobileDrawer");
-    var openBtn = document.getElementById("mobileMenuBtn");
-    var closeBtn = document.getElementById("mobileCloseBtn");
-    var backdrop = document.getElementById("mobileDrawerBackdrop");
-
-    function setDrawer(open) {
-      if (!drawer || !openBtn) return;
-      drawer.classList.toggle("is-open", open);
-      drawer.setAttribute("aria-hidden", open ? "false" : "true");
-      openBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      document.body.classList.toggle("drawer-open", open);
-    }
-
-    if (openBtn) openBtn.addEventListener("click", function () { setDrawer(true); });
-    if (closeBtn) closeBtn.addEventListener("click", function () { setDrawer(false); });
-    if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
-    if (drawer) {
-      drawer.querySelectorAll("a").forEach(function (a) {
-        a.addEventListener("click", function () { setDrawer(false); });
+    if ("IntersectionObserver" in window && revealEls.length) {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.01, rootMargin: "60px 0px 60px 0px" }
+      );
+      revealEls.forEach(function (el) {
+        io.observe(el);
+      });
+      window.addEventListener("scroll", revealVisible, { passive: true });
+      revealVisible();
+    } else {
+      revealEls.forEach(function (el) {
+        el.classList.add("is-visible");
       });
     }
 
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        setDropdown(false);
-        setDrawer(false);
-        closeArticleModal();
-      }
-    });
-  }
-
-  /* Effect 8: Subtle Editorial Custom Cursor */
-  function initCustomCursor() {
-    if (window.matchMedia("(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-    var dot = document.querySelector(".cursor-dot");
-    var ring = document.querySelector(".cursor-ring");
-    if (!dot || !ring) return;
-
-    var mx = -100;
-    var my = -100;
-    var rx = -100;
-    var ry = -100;
-    var started = false;
-
-    document.addEventListener("mousemove", function (e) {
-      mx = e.clientX;
-      my = e.clientY;
-      dot.style.transform = "translate3d(" + mx + "px, " + my + "px, 0)";
-      if (!started) {
-        started = true;
-        rx = mx;
-        ry = my;
-        document.body.classList.add("has-custom-cursor");
-      }
-    });
-
-    document.addEventListener("mouseleave", function () {
-      document.body.classList.remove("has-custom-cursor");
-    });
-
-    document.addEventListener("mouseenter", function () {
-      if (started) document.body.classList.add("has-custom-cursor");
-    });
-
-    document.addEventListener("mouseover", function (e) {
-      var interactive = e.target.closest("a, button, .product-card, .poster-float");
-      document.body.classList.toggle("cursor-hover", Boolean(interactive));
-    });
-
-    function animateRing() {
-      rx += (mx - rx) * 0.16;
-      ry += (my - ry) * 0.16;
-      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px, " + ry.toFixed(1) + "px, 0)";
-      window.requestAnimationFrame(animateRing);
-    }
-    window.requestAnimationFrame(animateRing);
-  }
-
-  /* Effect 9: Smooth Scrolling with Sticky Header Offset */
-  function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-      anchor.addEventListener("click", function (e) {
-        var href = anchor.getAttribute("href");
-        if (!href || href === "#") return;
-        var target = document.querySelector(href);
-        if (!target) return;
-        e.preventDefault();
-        var offset = href === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - 76);
-        window.scrollTo({ top: offset, behavior: "smooth" });
-      });
-    });
-  }
-
-  /* Global Event Delegation */
-  function initEvents() {
-    document.addEventListener("click", function (e) {
-      var langBtn = e.target.closest("[data-lang-btn]");
-      if (langBtn) {
-        applyLanguage(langBtn.getAttribute("data-lang-btn"));
-        return;
-      }
-
-      var openBtn = e.target.closest("[data-open-article]");
-      if (openBtn) {
-        openArticleModal(openBtn.getAttribute("data-open-article"));
-        return;
-      }
-    });
-
-    var modalClose = document.getElementById("articleModalClose");
-    var modalBackdrop = document.getElementById("articleModalBackdrop");
-    if (modalClose) modalClose.addEventListener("click", closeArticleModal);
-    if (modalBackdrop) modalBackdrop.addEventListener("click", closeArticleModal);
-  }
-
-  /* Boot */
-  bindProductUrls();
-  initEvents();
-  applyLanguage(currentLang);
-  initNavigation();
-  initScrollReveal();
-  initScrollChrome();
-  initSmoothScroll();
-  bindMagneticButtons();
-  bindSpotlightCards();
-  bindTiltCards();
-  initCustomCursor();
+    /* Default to English (EN) on first load */
+    applyLanguage("en");
+  });
 })();
