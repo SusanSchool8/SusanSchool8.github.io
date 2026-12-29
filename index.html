@@ -1,672 +1,570 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Susan School — Storybooks, Activities &amp; Creative Learning for Families</title>
-  <meta name="description" content="Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Thoughtfully crafted to spark curiosity through play and inspire meaningful, screen-free family moments." />
-  <meta name="theme-color" content="#8C70F9" />
-  <meta property="og:title" content="Susan School — Family-Friendly Storybooks &amp; Activities" />
-  <meta property="og:description" content="Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Thoughtfully crafted to spark curiosity through play and inspire meaningful, screen-free family moments." />
+  <title>Susan School — Early Childhood Storybooks &amp; Activity Books</title>
+  <meta
+    name="description"
+    content="Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Screen-free family moments in English and Indonesian."
+  />
+  <meta property="og:title" content="Susan School — Early Childhood Storybooks & Activity Books" />
+  <meta
+    property="og:description"
+    content="Joyful, heartwarming early childhood storybooks and activity books for meaningful, screen-free family moments."
+  />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://susanschool8.github.io/" />
-  <link rel="canonical" href="https://susanschool8.github.io/" />
-  <link rel="icon" type="image/jpeg" href="assets/logo-susan-school.jpg?v=4" />
-  <link rel="apple-touch-icon" href="assets/logo-susan-school.jpg?v=4" />
-  <meta property="og:image" content="https://susanschool8.github.io/assets/logo-susan-school.jpg" />
+  <meta property="og:image" content="assets/logo-susan-school.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-susan-school.jpg" />
+
+  <!-- Prevent flash of wrong language before CSS/JS paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("susan-school-lang");
+        var lang = saved === "id" ? "id" : "en";
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute("data-lang", lang);
+      } catch (e) {
+        document.documentElement.lang = "en";
+        document.documentElement.setAttribute("data-lang", "en");
+      }
+    })();
+  </script>
+
+  <!-- Editorial Typography: Fraunces (high-contrast serif) + Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
-  <script>
-    document.documentElement.classList.replace("no-js", "js");
-    try {
-      if (localStorage.getItem("susan-school-lang") === "id") {
-        document.documentElement.lang = "id";
-        document.documentElement.classList.add("i18n-pending");
-      }
-    } catch (e) {}
-  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <a class="skip-link" href="#beranda" data-i18n="skip">Skip to content</a>
-
-  <!-- Custom cursor -->
+  <!-- Subtle Editorial Custom Cursor (pointer: fine only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
-  <!-- ===================== HEADER ===================== -->
+  <!-- Minimalist Sticky Header -->
   <header class="site-header" id="siteHeader">
-    <div class="nav-pill">
-      <a class="logo" href="#beranda" aria-label="Susan School — back to top" data-i18n-aria="logoHome">
-        <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="assets/logo-susan-school.jpg?v=4" alt="" width="44" height="44" decoding="async" /></span>
-        <span class="logo-text">Susan<span>School</span></span>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Susan School Home">
+        <span class="brand-mark">
+          <img
+            src="assets/logo-susan-school.jpg"
+            alt="Susan School Official Logo"
+            width="40"
+            height="40"
+          />
+        </span>
+        <span class="brand-wordmark">Susan School</span>
       </a>
 
-      <nav class="nav" id="primaryNav" aria-label="Main navigation" data-i18n-aria="navMain">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="#beranda" data-i18n="navHome">Home</a></li>
-          <li class="has-dropdown">
-            <button class="nav-link dropdown-toggle" id="koleksiToggle" type="button" aria-expanded="false" aria-controls="koleksiMenu" aria-haspopup="true">
-              <span data-i18n="navCollections">Collections</span>
-              <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="dropdown" id="koleksiMenu" role="menu" aria-labelledby="koleksiToggle">
-              <a role="menuitem" href="#koleksi" class="dropdown-item">
-                <span class="dd-icon" style="--c:#FFF3C4" aria-hidden="true">📖</span>
-                <span><strong data-i18n="ddStory">Picture Storybooks</strong><small data-i18n="ddStorySub">Warm stories to read together</small></span>
-              </a>
-              <a role="menuitem" href="#koleksi" class="dropdown-item">
-                <span class="dd-icon" style="--c:#DDF3FF" aria-hidden="true">🖍️</span>
-                <span><strong data-i18n="ddActivity">Activity &amp; Coloring Books</strong><small data-i18n="ddActivitySub">Learn through play and creativity</small></span>
-              </a>
-              <a role="menuitem" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                <span class="dd-icon" style="--c:#ECE4FF" aria-hidden="true">🇮🇩</span>
-                <span><strong data-i18n="ddId">Indonesian Edition</strong><small data-i18n="ddIdSub">Available on Lynk.id</small></span>
-              </a>
-              <a role="menuitem" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-                <span class="dd-icon" style="--c:#FFE3D6" aria-hidden="true">🌍</span>
-                <span><strong>English Edition</strong><small data-i18n="ddEnSub">International storefront · Amazon KDP</small></span>
-              </a>
-            </div>
-          </li>
-          <li><a class="nav-link" href="#tentang" data-i18n="navAbout">About</a></li>
-          <li><a class="nav-link" href="#keunggulan" data-i18n="navWhy">Why Us</a></li>
-          <li><a class="nav-link" href="#cara-dapat" data-i18n="navHow">How to Get</a></li>
-          <li><a class="nav-link" href="#library" data-i18n="navLibrary">Library</a></li>
-          <li><a class="nav-link" href="#kontak" data-i18n="navContact">Contact</a></li>
-          <li class="nav-lang-mobile">
-            <span class="nav-lang-label" data-i18n="language">Language</span>
-            <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitch">
-          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" lang="id">ID</button>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <div class="nav-dropdown" id="catalogDropdown">
+          <button
+            type="button"
+            class="nav-link dropdown-trigger"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-controls="catalogDropdownMenu"
+          >
+            <span data-i18n="nav.catalog">Catalog</span>
+            <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="dropdown-menu" id="catalogDropdownMenu" role="menu">
+            <a href="#catalog" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-kicker" data-i18n="nav.dropdown.allKicker">COLLECTION</span>
+              <span class="dropdown-item-title" data-i18n="nav.dropdown.allTitle">All Books &amp; Editions</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a
+              href="https://lynk.id/susan_school"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="dropdown-item"
+              role="menuitem"
+            >
+              <span class="dropdown-item-kicker" data-i18n="nav.dropdown.idKicker">INDONESIAN EDITION · FREE</span>
+              <span class="dropdown-item-title" data-i18n="nav.dropdown.idTitle">Lynk.id Digital Store</span>
+            </a>
+            <a href="#catalog" class="dropdown-item" role="menuitem">
+              <span class="dropdown-item-kicker" data-i18n="nav.dropdown.enKicker">ENGLISH EDITION · KDP</span>
+              <span class="dropdown-item-title" data-i18n="nav.dropdown.enTitle">Amazon KDP (Coming Soon)</span>
+            </a>
+          </div>
         </div>
-          </li>
-          <li class="nav-cta-mobile">
-            <a class="btn btn-coral magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="visitLynk">Visit Lynk.id</span></a>
-          </li>
-        </ul>
+
+        <a href="#library" class="nav-link" data-i18n="nav.library">Library</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#kontak" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
 
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitch">
-          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" lang="id">ID</button>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
-        <a class="btn btn-coral btn-sm magnetic-btn nav-cta" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="visitLynk">Visit Lynk.id</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
 
-      <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+        <a href="#catalog" class="btn btn-primary btn-sm magnetic header-cta">
+          <span data-i18n="nav.cta">Explore Free Books</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="beranda" aria-labelledby="heroTitle">
-      <div class="hero-stage">
-        <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
-        <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
-
-        <!-- doodles -->
-        <svg class="doodle doodle-star s1 float" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        <svg class="doodle doodle-star s2 float delay-1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#fff" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
-        <svg class="doodle doodle-cloud c1 float delay-2" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 50c-10 0-16-7-16-15S11 20 20 21c2-11 13-17 23-13 6-8 20-8 26 0 9-3 20 3 21 13 10-1 18 6 18 15s-7 14-16 14z" fill="#fff" opacity=".92" stroke="#1B1717" stroke-width="2.6" stroke-linejoin="round"/></svg>
-        <svg class="doodle doodle-sun float delay-1" viewBox="0 0 100 100" aria-hidden="true">
-          <g stroke="#1B1717" stroke-width="3" stroke-linecap="round">
-            <path d="M50 6v10M50 84v10M6 50h10M84 50h10M19 19l7 7M74 74l7 7M81 19l-7 7M26 74l-7 7"/>
-          </g>
-          <circle cx="50" cy="50" r="24" fill="#FDDE56" stroke="#1B1717" stroke-width="3"/>
-          <circle cx="42" cy="48" r="3" fill="#1B1717"/><circle cx="58" cy="48" r="3" fill="#1B1717"/>
-          <circle cx="37" cy="55" r="3" fill="#FA7447" opacity=".7"/><circle cx="63" cy="55" r="3" fill="#FA7447" opacity=".7"/>
-          <path d="M44 57q6 6 12 0" stroke="#1B1717" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        </svg>
-        <svg class="doodle doodle-squiggle q1" viewBox="0 0 120 30" aria-hidden="true"><path d="M4 18c10-16 20 12 30-2s20 12 30-2 20 12 30-2 16 8 22 2" fill="none" stroke="#FDDE56" stroke-width="4" stroke-linecap="round"/></svg>
-        <svg class="doodle doodle-heart h1 float delay-2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35S4 25 4 14C4 8 9 4 14 4c3 0 5 2 6 4 1-2 3-4 6-4 5 0 10 4 10 10 0 11-16 21-16 21z" fill="#FF9BB5" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
-
-        <div class="hero-inner">
-          <div class="hero-copy">
-            <div class="hero-brand reveal"><img class="hero-logo" src="assets/logo-susan-school.jpg?v=4" alt="Susan School official logo" data-i18n-alt="logoAlt" width="76" height="76" decoding="async" /><p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span data-i18n="eyebrow">Storybooks · Activities · Creative learning</span></p></div>
-            <h1 class="hero-title reveal" id="heroTitle" data-delay="80">
-              <span class="ht-line">Susan</span>
-              <span class="ht-line ht-line-2">School</span>
-            </h1>
-            <p class="hero-sub reveal" data-delay="160" data-i18n-html="heroSub">A <em>cheerful</em> world of stories and activities for kids and families. Picture storybooks, activity &amp; coloring books, and creative learning materials — in <strong>English</strong> and <strong>Bahasa Indonesia</strong>.</p>
-            <div class="hero-actions reveal" data-delay="240">
-              <a class="btn btn-yellow magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="shopLynk">Shop on Lynk.id</span>
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-              <a class="btn btn-ghost magnetic-btn" href="#koleksi">
-                <span data-i18n="exploreCollections">Explore Collections</span>
-              </a>
-            </div>
-            <ul class="hero-langs reveal" data-delay="320" aria-label="Language editions" data-i18n-aria="editionsLabel">
-              <li><a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="heroIdLink">🇮🇩 Indonesian Edition · Lynk.id</span></a></li>
-              <li><a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>🌍 English Edition · Amazon KDP</span></a></li>
-            </ul>
-          </div>
-
-          <div class="hero-art reveal pop" data-delay="200" aria-hidden="true">
-            <svg class="mascot-book" viewBox="0 0 420 380">
-              <!-- rocket -->
-              <g class="float-slow">
-                <g transform="translate(318 18) rotate(22)">
-                  <path d="M22 70c-10-22-4-48 14-66 18 18 24 44 14 66z" fill="#fff" stroke="#1B1717" stroke-width="3.5" stroke-linejoin="round"/>
-                  <circle cx="36" cy="34" r="9" fill="#8C70F9" stroke="#1B1717" stroke-width="3"/>
-                  <path d="M22 52L8 70l16-4M50 52l14 18-16-4" fill="#FA7447" stroke="#1B1717" stroke-width="3.5" stroke-linejoin="round"/>
-                  <path d="M28 72q8 22 16 0" fill="#FDDE56" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                </g>
-              </g>
-              <!-- book shadow -->
-              <ellipse cx="205" cy="345" rx="150" ry="16" fill="#5B45B8" opacity=".35"/>
-              <!-- open book -->
-              <g class="book-bob">
-                <path d="M40 150c50-26 110-26 165 4 55-30 115-30 165-4v160c-50-24-110-24-165 6-55-30-115-30-165-6z" fill="#F3E9D2" stroke="#1B1717" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M34 136c50-26 112-26 171 6 59-32 121-32 171-6v160c-50-24-112-24-171 6-59-30-121-30-171-6z" fill="#fff" stroke="#1B1717" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M205 142v160" stroke="#1B1717" stroke-width="5" stroke-linecap="round"/>
-                <!-- left page art -->
-                <circle cx="92" cy="196" r="20" fill="#FDDE56" stroke="#1B1717" stroke-width="3"/>
-                <path d="M62 262c14-30 30-30 44 0 12-22 28-22 40 0z" fill="#9BE3B0" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M70 232h60M78 244h44" stroke="#D9D2F5" stroke-width="5" stroke-linecap="round"/>
-                <!-- face on right page? no, face on book front -->
-                <path d="M240 200c20-14 44-14 64 0M240 226c20-14 44-14 64 0M240 252c20-14 44-14 64 0" stroke="#C9BEF7" stroke-width="6" fill="none" stroke-linecap="round"/>
-                <path d="M318 190l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#FA7447" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
-                <!-- bookmark -->
-                <path d="M196 120h20v44l-10-8-10 8z" fill="#FA7447" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-              </g>
-              <!-- character peeking: bunny -->
-              <g transform="translate(118 18)"><g class="peek float delay-1">
-                <ellipse cx="30" cy="34" rx="13" ry="36" fill="#fff" stroke="#1B1717" stroke-width="3.5" transform="rotate(-12 30 34)"/>
-                <ellipse cx="78" cy="34" rx="13" ry="36" fill="#fff" stroke="#1B1717" stroke-width="3.5" transform="rotate(12 78 34)"/>
-                <ellipse cx="30" cy="36" rx="6" ry="24" fill="#FFC1D3" transform="rotate(-12 30 36)"/>
-                <ellipse cx="78" cy="36" rx="6" ry="24" fill="#FFC1D3" transform="rotate(12 78 36)"/>
-                <circle cx="54" cy="86" r="46" fill="#fff" stroke="#1B1717" stroke-width="3.5"/>
-                <ellipse cx="38" cy="84" rx="9" ry="12" fill="#fff" stroke="#1B1717" stroke-width="3"/>
-                <ellipse cx="70" cy="84" rx="9" ry="12" fill="#fff" stroke="#1B1717" stroke-width="3"/>
-                <circle cx="40" cy="87" r="5" fill="#1B1717"/><circle cx="68" cy="87" r="5" fill="#1B1717"/>
-                <circle cx="42" cy="85" r="1.8" fill="#fff"/><circle cx="70" cy="85" r="1.8" fill="#fff"/>
-                <circle cx="28" cy="100" r="6" fill="#FFB3C7"/><circle cx="80" cy="100" r="6" fill="#FFB3C7"/>
-                <path d="M50 98h8l-4 5z" fill="#FA7447" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/>
-                <path d="M46 108q8 7 16 0" stroke="#1B1717" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-              </g></g>
-              <!-- crayon -->
-              <g transform="translate(20 250) rotate(-30)"><g class="float delay-2">
-                <rect x="0" y="14" width="70" height="22" rx="4" fill="#8C70F9" stroke="#1B1717" stroke-width="3"/>
-                <path d="M70 14l26 11-26 11z" fill="#FFE2B8" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M90 21l6 4-6 4z" fill="#5B45B8"/>
-                <rect x="12" y="14" width="10" height="22" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5"/>
-              </g></g>
-              <!-- pencil -->
-              <g transform="translate(330 250) rotate(28)"><g class="float">
-                <rect x="0" y="0" width="20" height="70" rx="3" fill="#FDDE56" stroke="#1B1717" stroke-width="3"/>
-                <rect x="0" y="0" width="20" height="12" fill="#FF9BB5" stroke="#1B1717" stroke-width="3"/>
-                <path d="M0 70l10 22 10-22z" fill="#FFE2B8" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M7 84l3 8 3-8z" fill="#1B1717"/>
-              </g></g>
-            </svg>
-
-            <span class="sticker sticker-1" data-i18n="stickerFun">Fun!</span>
-            <span class="sticker sticker-2" data-i18n="stickerKind">Kid-Friendly!</span>
-            <span class="sticker sticker-3" data-i18n="stickerCreative">Creative!</span>
-            <span class="sticker sticker-4">ID &amp; EN</span>
-          </div>
-        </div>
-
-        <!-- wavy bottom -->
-        <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 40C180 110 360 110 540 60S900 0 1080 40s270 60 360 20v60H0z" fill="#FFFBF2"/>
-        </svg>
-      </div>
-    </section>
-
-    <!-- ===================== TENTANG ===================== -->
-    <section class="section about" id="tentang" aria-labelledby="tentangTitle">
-      <div class="container about-grid">
-        <div class="about-art reveal pop" aria-hidden="true">
-          <svg viewBox="0 0 360 320">
-            <circle cx="180" cy="160" r="140" fill="#ECE4FF"/>
-            <circle cx="180" cy="160" r="140" fill="none" stroke="#1B1717" stroke-width="4" stroke-dasharray="10 12"/>
-            <!-- big kid character -->
-            <g transform="translate(92 52)">
-              <path d="M20 120c0-50 30-80 68-80s68 30 68 80v70H20z" fill="#FA7447" stroke="#1B1717" stroke-width="4" stroke-linejoin="round"/>
-              <circle cx="88" cy="78" r="58" fill="#FFD9B8" stroke="#1B1717" stroke-width="4"/>
-              <path d="M32 70c4-40 30-58 58-56 26 2 50 20 54 54-14-10-26-6-36-16-12 14-40 18-76 18z" fill="#3B2A2A" stroke="#1B1717" stroke-width="4" stroke-linejoin="round"/>
-              <circle cx="68" cy="84" r="9" fill="#fff" stroke="#1B1717" stroke-width="3"/><circle cx="110" cy="84" r="9" fill="#fff" stroke="#1B1717" stroke-width="3"/>
-              <circle cx="70" cy="86" r="4.5" fill="#1B1717"/><circle cx="112" cy="86" r="4.5" fill="#1B1717"/>
-              <circle cx="56" cy="100" r="6" fill="#FF9BB5" opacity=".8"/><circle cx="122" cy="100" r="6" fill="#FF9BB5" opacity=".8"/>
-              <path d="M76 104q12 12 26 0" stroke="#1B1717" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <!-- little book in hands -->
-              <path d="M40 160c16-8 34-8 48 2 14-10 32-10 48-2v34c-16-8-34-8-48 2-14-10-32-10-48-2z" fill="#FDDE56" stroke="#1B1717" stroke-width="3.5" stroke-linejoin="round"/>
-              <path d="M88 162v34" stroke="#1B1717" stroke-width="3"/>
-            </g>
-            <path d="M40 60l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M310 230l4 8 9 1-6 6 1 9-8-4-8 4 1-9-6-6 9-1z" fill="#8C70F9" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop"></div>
+    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile menu">
+      <div class="mobile-drawer-head">
+        <span class="brand-wordmark">Susan School</span>
+        <button type="button" class="mobile-close-btn" id="mobileCloseBtn" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
-          <span class="sticker sticker-about" data-i18n="stickerRead">Read Together!</span>
-        </div>
-        <div class="about-copy">
-          <p class="kicker reveal" data-i18n-html="aboutKicker">About <em>Susan School</em></p>
-          <h2 class="section-title reveal" id="tentangTitle" data-delay="60" data-i18n-html="aboutTitle">Where stories, colors, and curiosity <em>meet</em></h2>
-          <p class="lead reveal" data-delay="120" data-i18n="aboutLead">Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Thoughtfully crafted to spark curiosity through play and inspire meaningful, screen-free family moments.</p>
-          <ul class="about-points">
-            <li class="reveal" data-delay="160"><span class="ap-icon" aria-hidden="true">📚</span><div><strong data-i18n="ap1Title">Warm stories</strong><p data-i18n="ap1Text">Picture storybooks that invite children to imagine.</p></div></li>
-            <li class="reveal" data-delay="220"><span class="ap-icon" aria-hidden="true">🎨</span><div><strong data-i18n="ap2Title">Joyful activities</strong><p data-i18n="ap2Text">Coloring and creative activities for learning through play.</p></div></li>
-            <li class="reveal" data-delay="280"><span class="ap-icon" aria-hidden="true">🌏</span><div><strong data-i18n="ap3Title">Two languages</strong><p data-i18n="ap3Text">English Editions on Amazon KDP and Indonesian Editions on Lynk.id.</p></div></li>
-          </ul>
-        </div>
+        </button>
       </div>
-    </section>
-
-    <!-- ===================== KOLEKSI ===================== -->
-    <section class="section koleksi" id="koleksi" aria-labelledby="koleksiTitle">
-      <div class="container">
-        <div class="section-head center">
-          <p class="kicker reveal" data-i18n-html="colKicker">Collections &amp; <em>Categories</em></p>
-          <h2 class="section-title reveal" id="koleksiTitle" data-delay="60" data-i18n-html="colTitle">Pick today's learning <em>adventure</em></h2>
-          <p class="lead reveal" data-delay="120" data-i18n="colLead">Three main Susan School collections to keep children company as they read, create, and learn languages.</p>
-        </div>
-
-
-        <!-- ===== Product showcase: social media ad posters only ===== -->
-        <div class="products" id="products">
-          <div class="section-head center products-head">
-            <p class="kicker reveal" data-i18n-html="prodKicker">New <em>Releases</em></p>
-            <h3 class="section-title products-title reveal" id="productsTitle" data-delay="60" data-i18n-html="prodTitle">Meet our newest <em>books</em></h3>
-            <p class="lead reveal" data-delay="120" data-i18n="prodLead">The Indonesian launch edition is free on Lynk.id. The English Edition on Amazon KDP is coming soon.</p>
-          </div>
-          <div class="product-grid">
-            <!-- Product 1 -->
-            <article class="product-card tilt-card spotlight-card reveal" data-product="milo" data-delay="0">
-              <div class="card-glow" aria-hidden="true"></div>
-              <div class="card-glare" aria-hidden="true"></div>
-              <div class="product-media">
-                <span class="free-badge" aria-hidden="true"><span data-i18n="freeBadge">FREE</span><small data-i18n="freeBadgeSub">Lynk.id launch</small></span>
-                <img class="product-poster" src="assets/poster-milo.jpg?v=4" data-poster-en="assets/poster-milo.jpg?v=4" data-poster-id="assets/poster-milo-id.jpg?v=4" alt="Social media ad poster for Milo's Family Picnic Day" data-i18n-alt="miloPosterAlt" width="900" height="1125" loading="lazy" decoding="async" />
-              </div>
-              <div class="product-body">
-                <span class="card-tag product-tag" data-i18n="miloTag">Picture Storybook</span>
-                <h4 class="product-title" data-product-title="milo">Milo's Family Picnic Day</h4>
-                <p class="product-text" data-i18n="miloText">A warm picture storybook about Milo and a happy family picnic day, made for reading aloud together.</p>
-                <div class="product-actions">
-                  <a class="btn btn-coral magnetic-btn product-lynk" data-product-link="milo" data-store="lynk" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer" aria-label="Get Milo's Family Picnic Day free on Lynk.id" data-i18n-aria="miloLynkAria"><span data-i18n="getFreeLynk">Get it FREE on Lynk.id</span> <span aria-hidden="true">→</span></a>
-                  <a class="btn btn-ghost magnetic-btn product-kdp" data-product-link="milo" data-store="kdp" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer" aria-label="English Edition of Milo's Family Picnic Day on Amazon KDP, coming soon" data-i18n-aria="miloKdpAria"><span>🌍 <span data-i18n="enComingSoon">English Edition · Coming Soon</span></span></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Product 2 -->
-            <article class="product-card tilt-card spotlight-card reveal" data-product="garden" data-delay="120">
-              <div class="card-glow" aria-hidden="true"></div>
-              <div class="card-glare" aria-hidden="true"></div>
-              <div class="product-media">
-                <span class="free-badge" aria-hidden="true"><span data-i18n="freeBadge">FREE</span><small data-i18n="freeBadgeSub">Lynk.id launch</small></span>
-                <img class="product-poster" src="assets/poster-garden.jpg?v=4" data-poster-en="assets/poster-garden.jpg?v=4" data-poster-id="assets/poster-garden-id.jpg?v=4" alt="Social media ad poster for Trace &amp; Color: Happy Garden Adventure" data-i18n-alt="gardenPosterAlt" width="900" height="1125" loading="lazy" decoding="async" />
-              </div>
-              <div class="product-body">
-                <span class="card-tag product-tag" data-i18n="gardenTag">Trace &amp; Color Activity Book</span>
-                <h4 class="product-title" data-product-title="garden">Trace &amp; Color: Happy Garden Adventure</h4>
-                <p class="product-text" data-i18n="gardenText">A tracing and coloring activity book that invites little ones to practice lines, colors, and creativity in a cheerful garden.</p>
-                <div class="product-actions">
-                  <a class="btn btn-coral magnetic-btn product-lynk" data-product-link="garden" data-store="lynk" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer" aria-label="Get Trace &amp; Color: Happy Garden Adventure free on Lynk.id" data-i18n-aria="gardenLynkAria"><span data-i18n="getFreeLynk">Get it FREE on Lynk.id</span> <span aria-hidden="true">→</span></a>
-                  <a class="btn btn-ghost magnetic-btn product-kdp" data-product-link="garden" data-store="kdp" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer" aria-label="English Edition of Trace &amp; Color: Happy Garden Adventure on Amazon KDP, coming soon" data-i18n-aria="gardenKdpAria"><span>🌍 <span data-i18n="enComingSoon">English Edition · Coming Soon</span></span></a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="section-head center categories-head">
-          <h3 class="section-title categories-title reveal" data-i18n-html="catHeading">Browse by <em>category</em></h3>
-        </div>
-
-        <div class="cards-3">
-          <!-- Card 1 -->
-          <article class="cat-card tilt-card spotlight-card card-coral reveal" data-delay="0">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-glare" aria-hidden="true"></div>
-            <span class="card-tag" data-i18n="tagIndonesian">Indonesian</span>
-            <div class="cat-art" aria-hidden="true">
-              <svg viewBox="0 0 240 200">
-                <ellipse cx="120" cy="184" rx="80" ry="9" fill="#1B1717" opacity=".12"/>
-                <path d="M30 60c30-16 62-16 90 4 28-20 60-20 90-4v104c-30-16-62-16-90 4-28-20-60-20-90-4z" fill="#fff" stroke="#1B1717" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="M120 64v104" stroke="#1B1717" stroke-width="4"/>
-                <circle cx="72" cy="100" r="16" fill="#FDDE56" stroke="#1B1717" stroke-width="3"/>
-                <path d="M48 146c12-24 26-24 38 0 10-18 24-18 34 0z" fill="#9BE3B0" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M142 96h50M142 114h40M142 132h46" stroke="#C9BEF7" stroke-width="6" stroke-linecap="round"/>
-                <g class="wiggle-target" transform="translate(176 22)">
-                  <path d="M20 2l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#FDDE56" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                </g>
-                <!-- little owl -->
-                <g transform="translate(150 118)">
-                  <ellipse cx="26" cy="30" rx="24" ry="26" fill="#8C70F9" stroke="#1B1717" stroke-width="3.5"/>
-                  <path d="M6 12L12 0l8 8M46 12L40 0l-8 8" fill="#8C70F9" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-                  <circle cx="17" cy="26" r="9" fill="#fff" stroke="#1B1717" stroke-width="2.5"/><circle cx="35" cy="26" r="9" fill="#fff" stroke="#1B1717" stroke-width="2.5"/>
-                  <circle cx="18" cy="27" r="4" fill="#1B1717"/><circle cx="34" cy="27" r="4" fill="#1B1717"/>
-                  <path d="M22 36l4 5 4-5z" fill="#FDDE56" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/>
-                </g>
-              </svg>
-            </div>
-            <h3 class="cat-title" data-i18n="card1Title">Children's Storybooks</h3>
-            <p class="cat-text" data-i18n="card1Text">Picture storybooks with colorful illustrations, perfect for parents to read aloud at bedtime or to enjoy together.</p>
-            <a class="card-link magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="seeLynk">See on Lynk.id</span> <span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Card 2 -->
-          <article class="cat-card tilt-card spotlight-card card-violet reveal stagger-down" data-delay="120">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-glare" aria-hidden="true"></div>
-            <span class="card-tag" data-i18n="tagActivity">Creative Activities</span>
-            <div class="cat-art" aria-hidden="true">
-              <svg viewBox="0 0 240 200">
-                <ellipse cx="120" cy="186" rx="84" ry="9" fill="#1B1717" opacity=".12"/>
-                <!-- coloring page -->
-                <rect x="62" y="26" width="116" height="150" rx="10" fill="#fff" stroke="#1B1717" stroke-width="4.5" transform="rotate(-4 120 100)"/>
-                <circle cx="118" cy="92" r="26" fill="#FFF3C4" stroke="#1B1717" stroke-width="3"/>
-                <path d="M94 134c10 18 38 18 48 0" fill="none" stroke="#1B1717" stroke-width="3" stroke-linecap="round"/>
-                <path d="M84 56h40" stroke="#D9D2F5" stroke-width="6" stroke-linecap="round"/>
-                <!-- crayons -->
-                <g transform="translate(18 70) rotate(-18)">
-                  <rect x="0" y="0" width="22" height="96" rx="4" fill="#FA7447" stroke="#1B1717" stroke-width="3.5"/>
-                  <path d="M0 0L11-24 22 0z" fill="#FFE2B8" stroke="#1B1717" stroke-width="3.5" stroke-linejoin="round"/>
-                  <path d="M8-16l3-8 3 8z" fill="#E96C46"/>
-                  <rect x="0" y="30" width="22" height="14" fill="#FDDE56" stroke="#1B1717" stroke-width="3"/>
-                </g>
-                <g transform="translate(190 60) rotate(16)">
-                  <rect x="0" y="0" width="22" height="100" rx="4" fill="#5BC0EB" stroke="#1B1717" stroke-width="3.5"/>
-                  <path d="M0 0L11-24 22 0z" fill="#FFE2B8" stroke="#1B1717" stroke-width="3.5" stroke-linejoin="round"/>
-                  <path d="M8-16l3-8 3 8z" fill="#2E8BB8"/>
-                  <rect x="0" y="30" width="22" height="14" fill="#fff" stroke="#1B1717" stroke-width="3"/>
-                </g>
-                <g class="wiggle-target" transform="translate(150 8)">
-                  <path d="M14 2l3.5 8 8.5 1-6.5 6 2 8.5-7.5-4.5-7.5 4.5 2-8.5-6.5-6 8.5-1z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
-                </g>
-              </svg>
-            </div>
-            <h3 class="cat-title" data-i18n="card2Title">Activities &amp; Coloring</h3>
-            <p class="cat-text" data-i18n="card2Text">Activity and coloring books that invite children to practice motor skills, focus, and creativity while they play.</p>
-            <a class="card-link magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="seeLynk">See on Lynk.id</span> <span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Card 3 -->
-          <article class="cat-card tilt-card spotlight-card card-yellow reveal" data-delay="240">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="card-glare" aria-hidden="true"></div>
-            <span class="card-tag">International</span>
-            <div class="cat-art" aria-hidden="true">
-              <svg viewBox="0 0 240 200">
-                <ellipse cx="120" cy="186" rx="80" ry="9" fill="#1B1717" opacity=".12"/>
-                <circle cx="120" cy="100" r="66" fill="#DDF3FF" stroke="#1B1717" stroke-width="4.5"/>
-                <ellipse cx="120" cy="100" rx="30" ry="66" fill="none" stroke="#1B1717" stroke-width="3"/>
-                <path d="M56 100h128M66 70h108M66 130h108" stroke="#1B1717" stroke-width="3"/>
-                <path d="M80 52c14 10 26 8 34 20M150 140c-10-8-22-6-30-16" stroke="#9BE3B0" stroke-width="10" stroke-linecap="round" fill="none"/>
-                <!-- ABC blocks -->
-                <g transform="translate(22 118) rotate(-8)">
-                  <rect x="0" y="0" width="52" height="52" rx="10" fill="#FA7447" stroke="#1B1717" stroke-width="3.5"/>
-                  <text x="26" y="37" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fff" stroke="#1B1717" stroke-width="1.5">A</text>
-                </g>
-                <g transform="translate(168 124) rotate(8)">
-                  <rect x="0" y="0" width="52" height="52" rx="10" fill="#8C70F9" stroke="#1B1717" stroke-width="3.5"/>
-                  <text x="26" y="37" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#fff" stroke="#1B1717" stroke-width="1.5">B</text>
-                </g>
-                <g class="wiggle-target" transform="translate(96 6)">
-                  <rect x="0" y="0" width="48" height="48" rx="10" fill="#fff" stroke="#1B1717" stroke-width="3.5"/>
-                  <text x="24" y="35" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#FA7447" stroke="#1B1717" stroke-width="1.2">C</text>
-                </g>
-              </svg>
-            </div>
-            <h3 class="cat-title">English Edition</h3>
-            <p class="cat-text" data-i18n="card3Text">English-language editions for families who want to enjoy stories and activities in English. Available on Amazon KDP.</p>
-            <a class="card-link magnetic-btn" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span data-i18n="seeKdp">See on Amazon KDP</span> <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
+      <nav class="mobile-nav-links" aria-label="Mobile navigation">
+        <a href="#catalog" class="mobile-nav-link" data-i18n="nav.catalog">Catalog</a>
+        <a href="#library" class="mobile-nav-link" data-i18n="nav.library">Library</a>
+        <a href="#about" class="mobile-nav-link" data-i18n="nav.about">About</a>
+        <a href="#kontak" class="mobile-nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="mobile-drawer-editions">
+        <p class="micro-label" data-i18n="nav.editionsLabel">EDITIONS</p>
+        <a
+          href="https://lynk.id/susan_school"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-sub-link"
+          data-i18n="nav.dropdown.idTitle"
+        >Lynk.id Digital Store</a>
+        <a href="#catalog" class="mobile-sub-link" data-i18n="nav.dropdown.enTitle">Amazon KDP (Coming Soon)</a>
       </div>
-    </section>
-
-    <!-- ===================== KEUNGGULAN / BENTO ===================== -->
-    <section class="section keunggulan" id="keunggulan" aria-labelledby="keunggulanTitle">
-      <svg class="divider divider-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 0 480 80 720 40S1200 0 1440 40V0H0z" fill="#FFFBF2"/></svg>
-      <div class="container">
-        <div class="section-head center">
-          <p class="kicker reveal" data-i18n-html="whyKicker">Why <em>Families</em> Love Us</p>
-          <h2 class="section-title reveal" id="keunggulanTitle" data-delay="60" data-i18n-html="whyTitle">Why Families Love <em>Susan School</em></h2>
-          <p class="lead reveal" data-delay="120" data-i18n="whyLead">Made with kid-friendly, cheerful values that are easy to enjoy together at home.</p>
+      <div class="mobile-drawer-foot">
+        <div class="lang-toggle lang-toggle-mobile" role="group" aria-label="Language switcher mobile">
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
         </div>
-
-        <div class="bento">
-          <article class="bento-tile bento-a tilt-card spotlight-card reveal" data-delay="0">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="bento-copy">
-              <span class="bento-badge" data-i18n="badgeSafe">🛡️ Safe</span>
-              <h3 data-i18n="bentoSafeTitle">Kid-Friendly &amp; Safe</h3>
-              <p data-i18n="bentoSafeText">Warm content made with children in mind, so parents can join in with peace of mind.</p>
-            </div>
-            <div class="bento-art" aria-hidden="true">
-              <svg viewBox="0 0 220 180">
-                <path d="M110 12l78 26v52c0 44-34 70-78 82-44-12-78-38-78-82V38z" fill="#fff" stroke="#1B1717" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="M110 30l60 20v40c0 34-26 54-60 64-34-10-60-30-60-64V50z" fill="#FFE3D6"/>
-                <circle cx="92" cy="92" r="7" fill="#1B1717"/><circle cx="128" cy="92" r="7" fill="#1B1717"/>
-                <circle cx="94" cy="90" r="2.4" fill="#fff"/><circle cx="130" cy="90" r="2.4" fill="#fff"/>
-                <circle cx="80" cy="106" r="6" fill="#FF9BB5"/><circle cx="140" cy="106" r="6" fill="#FF9BB5"/>
-                <path d="M98 108q12 12 24 0" stroke="#1B1717" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              </svg>
-            </div>
-          </article>
-
-          <article class="bento-tile bento-b tilt-card spotlight-card reveal" data-delay="100">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="eyes" aria-hidden="true">
-              <span class="eye"><span class="pupil"></span></span>
-              <span class="eye"><span class="pupil"></span></span>
-            </div>
-            <h3 data-i18n-html="bentoLangTitle">Two Languages<br />ID &amp; EN</h3>
-            <p data-i18n="bentoLangText">English Editions and Indonesian Editions.</p>
-          </article>
-
-          <article class="bento-tile bento-c tilt-card spotlight-card reveal" data-delay="180">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="bento-art small" aria-hidden="true">
-              <svg viewBox="0 0 160 120">
-                <path d="M30 100L110 20l20 20-80 80H30z" fill="#FA7447" stroke="#1B1717" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M110 20l14-14 20 20-14 14z" fill="#FDDE56" stroke="#1B1717" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M30 100l6-22 16 16z" fill="#1B1717"/>
-                <circle cx="40" cy="30" r="8" fill="#8C70F9" stroke="#1B1717" stroke-width="3"/>
-                <circle cx="136" cy="92" r="10" fill="#5BC0EB" stroke="#1B1717" stroke-width="3"/>
-              </svg>
-            </div>
-            <h3 data-i18n="bentoIllusTitle">Colorful Illustrations</h3>
-            <p data-i18n="bentoIllusText">Cheerful pictures that invite children to look, point, and tell stories.</p>
-          </article>
-
-          <article class="bento-tile bento-d tilt-card spotlight-card reveal" data-delay="120">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="bento-copy">
-              <span class="bento-badge">🖨️ + 📱</span>
-              <h3 data-i18n="bentoPrintTitle">Print-Ready &amp; Digital</h3>
-              <p data-i18n="bentoPrintText">Enjoy the books digitally on a device, or print them for coloring and learning together.</p>
-            </div>
-            <div class="bento-art" aria-hidden="true">
-              <svg viewBox="0 0 240 170">
-                <rect x="20" y="20" width="120" height="130" rx="12" fill="#fff" stroke="#1B1717" stroke-width="4"/>
-                <path d="M40 50h80M40 70h60M40 90h74M40 110h50" stroke="#C9BEF7" stroke-width="7" stroke-linecap="round"/>
-                <rect x="128" y="36" width="92" height="112" rx="14" fill="#1B1717"/>
-                <rect x="136" y="48" width="76" height="86" rx="8" fill="#DDF3FF"/>
-                <circle cx="174" cy="141" r="3.5" fill="#fff"/>
-                <path d="M150 100c8-18 18-18 26 0 6-12 14-12 20 0z" fill="#9BE3B0" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
-                <circle cx="160" cy="72" r="9" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5"/>
-              </svg>
-            </div>
-          </article>
-
-          <article class="bento-tile bento-e tilt-card spotlight-card reveal" data-delay="200">
-            <div class="card-glow" aria-hidden="true"></div>
-            <div class="bento-art small" aria-hidden="true">
-              <svg viewBox="0 0 180 110">
-                <circle cx="50" cy="50" r="30" fill="#FFD9B8" stroke="#1B1717" stroke-width="3.5"/>
-                <path d="M22 46c4-22 18-30 30-28 12-2 26 8 28 28-10-6-18-4-26-10-8 8-20 10-32 10z" fill="#3B2A2A" stroke="#1B1717" stroke-width="3"/>
-                <circle cx="41" cy="52" r="4" fill="#1B1717"/><circle cx="60" cy="52" r="4" fill="#1B1717"/>
-                <path d="M43 62q8 7 15 0" stroke="#1B1717" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <circle cx="128" cy="54" r="26" fill="#FFD9B8" stroke="#1B1717" stroke-width="3.5"/>
-                <path d="M104 50c2-18 14-26 24-24s22 8 24 24c-8-4-14-2-22-8-6 6-16 8-26 8z" fill="#8C5A3C" stroke="#1B1717" stroke-width="3"/>
-                <circle cx="120" cy="56" r="3.6" fill="#1B1717"/><circle cx="137" cy="56" r="3.6" fill="#1B1717"/>
-                <path d="M122 65q7 6 13 0" stroke="#1B1717" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path d="M88 20l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FA7447" stroke="#1B1717" stroke-width="2"/>
-              </svg>
-            </div>
-            <h3 data-i18n="bentoFamilyTitle">Family Time Together</h3>
-            <p data-i18n="bentoFamilyText">Designed to be read, colored, and played with by parents and children together.</p>
-          </article>
-        </div>
+        <a href="#catalog" class="btn btn-primary btn-block" data-i18n="nav.cta">Explore Free Books</a>
       </div>
-      <svg class="divider divider-bottom" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C240 80 480 0 720 40S1200 80 1440 40V80H0z" fill="#FFFBF2"/></svg>
-    </section>
+    </div>
+  </div>
 
-    <!-- ===================== CARA DAPAT ===================== -->
-    <section class="section steps" id="cara-dapat" aria-labelledby="caraTitle">
-      <div class="container">
-        <div class="section-head center">
-          <p class="kicker reveal" data-i18n-html="howKicker">How to <em>Get</em> Our Books</p>
-          <h2 class="section-title reveal" id="caraTitle" data-delay="60" data-i18n-html="howTitle">Three <em>easy</em> steps to get started</h2>
-        </div>
+  <main id="top">
+    <!-- Full-Screen Split Editorial Hero -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero-ambient" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="micro-label hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.kicker">EARLY CHILDHOOD PUBLISHING · ID &amp; EN</span>
+          </p>
 
-        <ol class="steps-list">
-          <li class="step tilt-card spotlight-card reveal" data-delay="0">
-            <div class="card-glow" aria-hidden="true"></div>
-            <span class="step-num">1</span>
-            <div class="step-art" aria-hidden="true">
-              <svg viewBox="0 0 160 120">
-                <rect x="14" y="24" width="60" height="78" rx="10" fill="#ECE4FF" stroke="#1B1717" stroke-width="3.5"/>
-                <text x="44" y="72" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#5B45B8">ID</text>
-                <rect x="86" y="24" width="60" height="78" rx="10" fill="#FFF3C4" stroke="#1B1717" stroke-width="3.5"/>
-                <text x="116" y="72" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#C9532F">EN</text>
+          <h1 class="hero-title" id="heroHeading" data-i18n-html="hero.title">
+            Joyful books for <em>screen-free</em> family moments.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Warm storybooks and gentle activity books thoughtfully crafted for parents and little learners ages 3–6—sparking curiosity through drawing, coloring, line tracing, and shared reading.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://lynk.id/susan_school"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary magnetic"
+            >
+              <span data-i18n="hero.primaryCta">Get Free Books on Lynk.id</span>
+              <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-            </div>
-            <h3 data-i18n="step1Title">Choose an Edition</h3>
-            <p data-i18n-html="step1Text">Choose the <strong>English Edition</strong> or the <strong>Indonesian Edition</strong>, whichever suits your family.</p>
-          </li>
-          <li class="step-arrow reveal" data-delay="80" aria-hidden="true">
-            <svg viewBox="0 0 80 40"><path d="M6 22c18-16 40-16 62 0" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M60 12l12 10-12 10" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </li>
-          <li class="step tilt-card spotlight-card reveal" data-delay="140">
-            <div class="card-glow" aria-hidden="true"></div>
-            <span class="step-num">2</span>
-            <div class="step-art" aria-hidden="true">
-              <svg viewBox="0 0 160 120">
-                <rect x="46" y="8" width="68" height="104" rx="14" fill="#1B1717"/>
-                <rect x="53" y="20" width="54" height="78" rx="6" fill="#DDF3FF"/>
-                <circle cx="80" cy="105" r="3" fill="#fff"/>
-                <path d="M62 62l12-14 10 10 14-18" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="80" cy="34" r="6" fill="#FDDE56" stroke="#1B1717" stroke-width="2"/>
-              </svg>
-            </div>
-            <h3 data-i18n="step2Title">Visit Amazon KDP or Lynk.id</h3>
-            <p data-i18n-html="step2Text">English Editions are on <a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer">Amazon KDP</a>, and Indonesian Editions are on <a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">Lynk.id</a>.</p>
-          </li>
-          <li class="step-arrow reveal" data-delay="200" aria-hidden="true">
-            <svg viewBox="0 0 80 40"><path d="M6 22c18-16 40-16 62 0" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/><path d="M60 12l12 10-12 10" fill="none" stroke="#8C70F9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </li>
-          <li class="step tilt-card spotlight-card reveal" data-delay="260">
-            <div class="card-glow" aria-hidden="true"></div>
-            <span class="step-num">3</span>
-            <div class="step-art" aria-hidden="true">
-              <svg viewBox="0 0 160 120">
-                <path d="M20 40c24-12 48-12 60 2 12-14 36-14 60-2v62c-24-12-48-12-60 2-12-14-36-14-60-2z" fill="#fff" stroke="#1B1717" stroke-width="3.5" stroke-linejoin="round"/>
-                <path d="M80 42v62" stroke="#1B1717" stroke-width="3.5"/>
-                <path d="M70 16c-8-10-22-2-14 8l14 12 14-12c8-10-6-18-14-8z" fill="#FF9BB5" stroke="#1B1717" stroke-width="3" stroke-linejoin="round" transform="translate(10 0)"/>
-                <path d="M36 64h30M36 78h24M94 64h30M94 78h22" stroke="#C9BEF7" stroke-width="5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 data-i18n="step3Title">Read &amp; Play Together as a Family!</h3>
-            <p data-i18n="step3Text">Open the book, read the story, color the pages, and enjoy happy learning time together.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ===================== CTA ===================== -->
-    <section class="section cta" id="mulai" aria-labelledby="ctaTitle">
-      <div class="container">
-        <div class="cta-card reveal pop">
-          <svg class="doodle cta-star cs1 float" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
-          <svg class="doodle cta-star cs2 float delay-1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#fff" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
-          <svg class="doodle cta-cloud float delay-2" viewBox="0 0 120 60" aria-hidden="true"><path d="M20 50c-10 0-16-7-16-15S11 20 20 21c2-11 13-17 23-13 6-8 20-8 26 0 9-3 20 3 21 13 10-1 18 6 18 15s-7 14-16 14z" fill="#fff" opacity=".9" stroke="#1B1717" stroke-width="2.6" stroke-linejoin="round"/></svg>
-
-          <div class="cta-copy">
-            <p class="kicker kicker-light reveal" data-i18n-html="ctaKicker">Come on, let the <em>adventure</em> begin!</p>
-            <h2 class="cta-title reveal" id="ctaTitle" data-delay="60" data-i18n="ctaTitle">Ready to read &amp; create with your little one?</h2>
-            <p class="cta-text reveal" data-delay="120" data-i18n="ctaText">Find Susan School storybooks, activity books, and creative learning materials on the platform that suits your family.</p>
-            <div class="cta-actions reveal" data-delay="180">
-              <a class="btn btn-yellow magnetic-btn" href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="ctaId">Indonesian Edition · Lynk.id</span></a>
-              <a class="btn btn-dark magnetic-btn" href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>English Edition · Amazon KDP</span></a>
-            </div>
-          </div>
-
-          <div class="cta-art" aria-hidden="true">
-            <svg viewBox="0 0 260 300" class="rocket-launch">
-              <path d="M110 172c-16 24-10 58 20 82 30-24 36-58 20-82z" fill="#FDDE56" stroke="#1B1717" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M120 176c-6 16-2 36 10 52 12-16 16-36 10-52z" fill="#FA7447"/>
-              <path d="M130 10c44 36 58 100 44 160H86C72 110 86 46 130 10z" fill="#fff" stroke="#1B1717" stroke-width="4.5" stroke-linejoin="round"/>
-              <circle cx="130" cy="92" r="28" fill="#8C70F9" stroke="#1B1717" stroke-width="4"/>
-              <circle cx="121" cy="88" r="5" fill="#fff"/><circle cx="139" cy="88" r="5" fill="#fff"/>
-              <circle cx="122" cy="89" r="2.4" fill="#1B1717"/><circle cx="140" cy="89" r="2.4" fill="#1B1717"/>
-              <path d="M123 98q7 6 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M86 130L44 190l42-12zM174 130l42 60-42-12z" fill="#FDDE56" stroke="#1B1717" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M96 170h68" stroke="#1B1717" stroke-width="4"/>
-              <circle cx="40" cy="60" r="6" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5"/>
-              <circle cx="226" cy="90" r="5" fill="#fff" stroke="#1B1717" stroke-width="2.5"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- ===================== LIBRARY / PERPUSTAKAAN ===================== -->
-    <section class="section library" id="library" aria-labelledby="libraryTitle">
-      <div class="container">
-        <div class="section-head center">
-          <p class="kicker reveal" data-i18n-html="libKicker">Daily Parenting <em>News</em></p>
-          <h2 class="section-title reveal" id="libraryTitle" data-delay="60" data-i18n-html="libTitle">Susan School <em>Library</em></h2>
-          <p class="lead reveal" data-delay="120" data-i18n="libLead">Warm, practical parenting reads for families with little ones — a new article every day.</p>
-        </div>
-        <div id="libraryFeatured" class="library-featured"></div>
-        <div class="library-archive-head reveal">
-          <h3 class="library-archive-title" data-i18n="libArchive">Library Archive</h3>
-          <span class="library-count" id="libraryCount"></span>
-        </div>
-        <div id="libraryArchive" class="library-archive"></div>
-        <noscript><p class="lead">Please enable JavaScript to read the parenting articles.</p></noscript>
-      </div>
-    </section>
-    <!-- ===================== CONTACT ===================== -->
-
-    <section class="section contact" id="kontak" aria-labelledby="contactTitle">
-      <div class="container">
-        <div class="contact-card reveal pop">
-          <svg class="doodle contact-star float" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.8 10.6 11.5 1.2-8.6 7.8 2.5 11.3L20 28.2 9.8 33.9l2.5-11.3L3.7 14.8l11.5-1.2z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.4" stroke-linejoin="round"/></svg>
-          <div class="contact-art" aria-hidden="true">
-            <svg viewBox="0 0 220 220" class="float">
-              <circle cx="110" cy="110" r="96" fill="#fff" stroke="#1B1717" stroke-width="4" stroke-dasharray="10 9"/>
-              <path d="M110 34c-40 0-72 29-72 65 0 13 4.5 25 12 35l-7 30 32-10c10.5 6 23.5 9.5 35 9.5 40 0 72-29 72-64.5S150 34 110 34z" fill="#25D366" stroke="#1B1717" stroke-width="4.5" stroke-linejoin="round"/>
-              <path d="M86 70c-1.5-3.5-3-3.6-4.4-3.7h-3.8c-1.3 0-3.5.5-5.3 2.5s-7 6.8-7 16.6 7.1 19.2 8.1 20.5 13.9 22.3 34.3 30.3c17 6.7 20.4 5.4 24.1 5 3.7-.4 11.8-4.8 13.5-9.5s1.7-8.6 1.2-9.5c-.5-.9-1.9-1.4-4-2.4l-13.6-6.5c-1.8-.7-3.1-.9-4.5 1l-6.2 7.8c-1.1 1.3-2.3 1.5-4.2.5s-8.2-3-15.6-9.6c-5.8-5.1-9.7-11.5-10.8-13.4-1.1-2 .1-3 .9-4l2.9-3.4c1-1.1 1.3-1.9 1.9-3.2.6-1.3.3-2.4-.2-3.4L86 70z" fill="#fff"/>
-              <circle cx="96" cy="102" r="5" fill="#1B1717"/><circle cx="124" cy="102" r="5" fill="#1B1717"/>
-              <path d="M100 114q10 9 20 0" stroke="#1B1717" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <circle cx="86" cy="112" r="4.5" fill="#FA7447" opacity=".7"/><circle cx="134" cy="112" r="4.5" fill="#FA7447" opacity=".7"/>
-            </svg>
-          </div>
-          <div class="contact-copy">
-            <p class="kicker reveal" data-i18n="contactKicker">Official Contact</p>
-            <h2 class="contact-title reveal" id="contactTitle" data-delay="60" data-i18n-html="contactTitle">Say hello to <em>Susan School</em></h2>
-            <p class="contact-text reveal" data-delay="120" data-i18n="contactText">Questions about our books or collaborations? Message us on WhatsApp!</p>
-            <p class="contact-person reveal" data-delay="150"><span data-i18n="contactPerson">Official contact person</span></p>
-            <a class="contact-phone reveal" data-delay="170" href="tel:+6281390309438" aria-label="Call Susan School at +62 813-9030-9438" data-i18n-aria="contactPhoneAria">
-              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M6.6 3.5h2.2l1.6 4.3-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4.3 1.6v2.2c0 1.4-1.1 2.6-2.5 2.5C10.6 19.3 4.7 13.4 4.1 6c-.1-1.4 1.1-2.5 2.5-2.5z" fill="#FDDE56" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/></svg>
-              <span>+62 813-9030-9438</span>
             </a>
-            <div class="contact-actions reveal" data-delay="210">
-              <a class="btn btn-whatsapp magnetic-btn" href="https://wa.me/6281390309438" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Susan School at +62 813-9030-9438" data-i18n-aria="waAria"><svg class="wa-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.4.7 4.7 1.9 6.7L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.9S23.2 3 16 3z" fill="#fff" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/><path d="M12.3 9.6c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.4 6.8 6 3.4 1.3 4.1 1.1 4.8 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7l-1.4-3.2z" fill="#25D366" stroke="#1B1717" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="waBtn">Chat on WhatsApp</span></a>
+            <a href="#library" class="btn btn-ghost magnetic">
+              <span data-i18n="hero.secondaryCta">Browse Library</span>
+            </a>
+          </div>
+
+          <p class="hero-note" data-i18n="hero.note">
+            Launch edition available free on Lynk.id · English editions preparing for Amazon KDP
+          </p>
+        </div>
+
+        <!-- Dimensional Layered Poster Showcase -->
+        <div class="hero-stage reveal reveal-delay-1" aria-label="Featured book posters">
+          <div class="stage-backdrop" aria-hidden="true"></div>
+
+          <a
+            href="#product-garden"
+            class="poster-float poster-float-back tilt-card spotlight-card"
+            aria-label="Trace and Color: Happy Garden Adventure"
+          >
+            <div class="poster-mat">
+              <img
+                src="assets/poster-garden.jpg"
+                data-src-en="assets/poster-garden.jpg"
+                data-src-id="assets/poster-garden-id.jpg"
+                alt="Trace & Color: Happy Garden Adventure promotional poster"
+                width="900"
+                height="1125"
+                loading="eager"
+              />
+            </div>
+            <div class="poster-caption-bar">
+              <span class="poster-tag" data-i18n="hero.poster2Tag">Activity Book · Ages 3–5</span>
+              <span class="poster-badge" data-i18n="common.free">FREE</span>
+            </div>
+          </a>
+
+          <a
+            href="#product-milo"
+            class="poster-float poster-float-front tilt-card spotlight-card"
+            aria-label="Milo's Family Picnic Day"
+          >
+            <div class="poster-mat">
+              <img
+                src="assets/poster-milo.jpg"
+                data-src-en="assets/poster-milo.jpg"
+                data-src-id="assets/poster-milo-id.jpg"
+                alt="Milo's Family Picnic Day promotional poster"
+                width="900"
+                height="1125"
+                loading="eager"
+              />
+            </div>
+            <div class="poster-caption-bar">
+              <span class="poster-tag" data-i18n="hero.poster1Tag">Storybook · Ages 4–6</span>
+              <span class="poster-badge" data-i18n="common.free">FREE</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Horizontal Trust Strip with Hairline Dividers (Ref 4 inspired) -->
+      <div class="trust-strip">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+              <div>
+                <p class="trust-title" data-i18n="trust.t1Title">Screen-Free Play</p>
+                <p class="trust-desc" data-i18n="trust.t1Desc">Calm, hands-on curiosity away from gadgets</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M3.5 12h17M12 3.5c2.5 2.4 3.8 5.2 3.8 8.5s-1.3 6.1-3.8 8.5c-2.5-2.4-3.8-5.2-3.8-8.5s1.3-6.1 3.8-8.5z" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+              <div>
+                <p class="trust-title" data-i18n="trust.t2Title">Bilingual Editions</p>
+                <p class="trust-desc" data-i18n="trust.t2Desc">Crafted in both Indonesian &amp; English</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 20s-7-4.5-7-10.2C5 6.8 7.3 4.8 9.8 4.8c1.5 0 2.2.8 2.2 1.6 0-.8.7-1.6 2.2-1.6 2.5 0 4.8 2 4.8 5C19 15.5 12 20 12 20z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p class="trust-title" data-i18n="trust.t3Title">Warm Family Bonding</p>
+                <p class="trust-desc" data-i18n="trust.t3Desc">Stories &amp; prompts meant to be shared together</p>
+              </div>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h11.5v14.5H7a2.5 2.5 0 0 0-2.5 2.5V6.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M7 18.5h11.5V21H7a2.5 2.5 0 0 1 0-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <div>
+                <p class="trust-title" data-i18n="trust.t4Title">Print &amp; Digital Ready</p>
+                <p class="trust-desc" data-i18n="trust.t4Desc">Instant printable PDFs &amp; global KDP editions</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01 — Product Catalog -->
+    <section class="section section-catalog" id="catalog" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-left">
+            <p class="section-index">
+              <span class="index-num">01</span>
+              <span class="index-rule" aria-hidden="true"></span>
+              <span class="micro-label" data-i18n="catalog.kicker">CURATED CATALOG</span>
+            </p>
+            <h2 class="section-title" id="catalogHeading" data-i18n-html="catalog.title">
+              Our Launch <em>Collection</em>
+            </h2>
+          </div>
+          <p class="section-lead" data-i18n="catalog.lead">
+            Every title begins with a gentle pace, clear illustrations, and practical activities parents can enjoy alongside their children. Download our Indonesian launch editions free on Lynk.id.
+          </p>
+        </div>
+
+        <div class="catalog-grid">
+          <!-- Product 1: Milo's Family Picnic Day -->
+          <article class="product-card tilt-card spotlight-card reveal" id="product-milo">
+            <div class="product-media">
+              <span class="editorial-pill pill-free" data-i18n="catalog.freeBadge">FREE · GRATIS</span>
+              <div class="product-poster-frame">
+                <img
+                  src="assets/poster-milo.jpg"
+                  data-src-en="assets/poster-milo.jpg"
+                  data-src-id="assets/poster-milo-id.jpg"
+                  alt="Milo's Family Picnic Day promotional poster"
+                  width="900"
+                  height="1125"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="micro-label" data-i18n="catalog.p1Type">STORYBOOK &amp; ACTIVITIES</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span class="product-age" data-i18n="catalog.p1Age">Ages 4–6 · 16 Pages</span>
+              </div>
+
+              <h3 class="product-title" data-i18n="catalog.p1Title">Milo's Family Picnic Day</h3>
+
+              <p class="product-desc" data-i18n="catalog.p1Desc">
+                When sudden rain interrupts a planned picnic, little otter Milo and his family turn their living room into a cozy indoor tent adventure. Includes interactive prompts for warm, screen-free read-aloud time.
+              </p>
+
+              <dl class="product-specs">
+                <div class="spec-item">
+                  <dt data-i18n="catalog.specFocus">Focus</dt>
+                  <dd data-i18n="catalog.p1Focus">Early reading, family warmth &amp; imagination</dd>
+                </div>
+                <div class="spec-item">
+                  <dt data-i18n="catalog.specEditions">Editions</dt>
+                  <dd data-i18n="catalog.p1Editions">Indonesian PDF (Lynk.id) · English Kindle eBook (KDP)</dd>
+                </div>
+              </dl>
+
+              <div class="product-actions">
+                <a
+                  href="https://lynk.id/susan_school/j3yjdjl6pkxy"
+                  data-product-link="miloLynk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary magnetic"
+                >
+                  <span data-i18n="catalog.getFreeLynk">Download Free on Lynk.id (ID)</span>
+                  <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M5 13L13 5M7 5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <span class="kdp-status-pill" data-i18n="catalog.kdpNote">
+                  Amazon KDP (EN) · Preparing Launch
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Trace & Color: Happy Garden Adventure -->
+          <article class="product-card tilt-card spotlight-card reveal reveal-delay-1" id="product-garden">
+            <div class="product-media">
+              <span class="editorial-pill pill-free" data-i18n="catalog.freeBadge">FREE · GRATIS</span>
+              <div class="product-poster-frame">
+                <img
+                  src="assets/poster-garden.jpg"
+                  data-src-en="assets/poster-garden.jpg"
+                  data-src-id="assets/poster-garden-id.jpg"
+                  alt="Trace & Color: Happy Garden Adventure promotional poster"
+                  width="900"
+                  height="1125"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="micro-label" data-i18n="catalog.p2Type">TRACING &amp; COLORING</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span class="product-age" data-i18n="catalog.p2Age">Ages 3–5 · 40 Pages</span>
+              </div>
+
+              <h3 class="product-title" data-i18n="catalog.p2Title">Trace &amp; Color: Happy Garden Adventure</h3>
+
+              <p class="product-desc" data-i18n="catalog.p2Desc">
+                A cheerful pre-writing companion filled with smiling bees, sunflowers, butterflies, and garden friends. Designed with thick, bold outlines and one calm activity per page to nurture fine motor confidence.
+              </p>
+
+              <dl class="product-specs">
+                <div class="spec-item">
+                  <dt data-i18n="catalog.specFocus">Focus</dt>
+                  <dd data-i18n="catalog.p2Focus">Line tracing, coloring &amp; fine motor skills</dd>
+                </div>
+                <div class="spec-item">
+                  <dt data-i18n="catalog.specEditions">Editions</dt>
+                  <dd data-i18n="catalog.p2Editions">Indonesian PDF (Lynk.id) · English Paperback (KDP)</dd>
+                </div>
+              </dl>
+
+              <div class="product-actions">
+                <a
+                  href="https://lynk.id/susan_school/7271j1jg876r"
+                  data-product-link="gardenLynk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary magnetic"
+                >
+                  <span data-i18n="catalog.getFreeLynk">Download Free on Lynk.id (ID)</span>
+                  <svg class="btn-arrow" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M5 13L13 5M7 5h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <span class="kdp-status-pill" data-i18n="catalog.kdpNote">
+                  Amazon KDP (EN) · Preparing Launch
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 — Daily Parenting News & Library Archive -->
+    <section class="section section-library" id="library" aria-labelledby="libraryHeading">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-left">
+            <p class="section-index">
+              <span class="index-num">02</span>
+              <span class="index-rule" aria-hidden="true"></span>
+              <span class="micro-label" data-i18n="library.kicker">DAILY PARENTING JOURNAL</span>
+            </p>
+            <h2 class="section-title" id="libraryHeading" data-i18n-html="library.title">
+              Parenting Notes &amp; <em>The Library</em>
+            </h2>
+          </div>
+          <p class="section-lead" data-i18n="library.lead">
+            A fresh, practical parenting read published every day—and archived neatly in our Library so families can revisit gentle habits, reading ideas, and screen-free play anytime.
+          </p>
+        </div>
+
+        <!-- Featured Today's Read -->
+        <div id="featuredArticleMount" class="featured-article-mount reveal"></div>
+
+        <!-- Library Archive List -->
+        <div class="archive-wrapper reveal">
+          <div class="archive-header">
+            <h3 class="archive-heading" data-i18n="library.archiveTitle">Library Archive</h3>
+            <span class="archive-count" id="archiveCount"></span>
+          </div>
+          <div id="archiveListMount" class="archive-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 — About Susan School & Official Contact -->
+    <section class="section section-about" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-editorial reveal">
+            <p class="section-index">
+              <span class="index-num">03</span>
+              <span class="index-rule" aria-hidden="true"></span>
+              <span class="micro-label" data-i18n="about.kicker">ABOUT SUSAN SCHOOL</span>
+            </p>
+
+            <h2 class="section-title" id="aboutHeading" data-i18n-html="about.title">
+              Crafted with warmth for <em>growing minds</em>.
+            </h2>
+
+            <p class="about-statement" data-i18n="about.description">
+              Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Thoughtfully crafted to spark curiosity through play and inspire meaningful, screen-free family moments.
+            </p>
+
+            <div class="about-signature">
+              <img
+                src="assets/logo-susan-school.jpg"
+                alt="Susan School Emblem"
+                width="52"
+                height="52"
+                class="about-logo"
+              />
+              <div>
+                <p class="about-sig-name">Susan School</p>
+                <p class="about-sig-sub" data-i18n="about.sigSub">Early Childhood Publishing · Indonesia &amp; Global</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Official Contact & WhatsApp Card -->
+          <div class="contact-card spotlight-card reveal reveal-delay-1" id="kontak">
+            <p class="micro-label contact-kicker" data-i18n="contact.kicker">OFFICIAL CONTACT</p>
+            <h3 class="contact-title" data-i18n="contact.title">Speak with Susan School</h3>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Questions about our books, printable editions, school collaborations, or upcoming releases? Reach our official contact person directly on WhatsApp.
+            </p>
+
+            <div class="contact-detail-box">
+              <span class="contact-detail-label" data-i18n="contact.phoneLabel">Official WhatsApp &amp; Phone</span>
+              <a href="tel:+6281390309438" class="contact-phone">+62 813-9030-9438</a>
+            </div>
+
+            <div class="contact-actions">
+              <a
+                href="https://wa.me/6281390309438"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-accent btn-block magnetic"
+              >
+                <svg class="wa-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20.5 11.7A8.5 8.5 0 0 1 8 19.2L4 20.5l1.3-3.9a8.5 8.5 0 1 1 15.2-4.9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M9.3 8.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.3.1.5-.1.7l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.4.5-2.5.1-1.3-.5-2.8-1.5-3.9-3-.9-1.2-1.4-2.4-1.2-3.4.1-.4.3-.7.6-.8z" fill="currentColor" />
+                </svg>
+                <span data-i18n="contact.waCta">Chat via WhatsApp</span>
+              </a>
+
+              <a
+                href="https://lynk.id/susan_school"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-block magnetic"
+              >
+                <span data-i18n="contact.lynkCta">Visit Lynk.id Store</span>
+              </a>
             </div>
           </div>
         </div>
@@ -674,75 +572,105 @@
     </section>
   </main>
 
-  <!-- ===================== FOOTER ===================== -->
+  <!-- Minimal Editorial Footer -->
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="logo" href="#beranda" aria-label="Susan School — back to top" data-i18n-aria="logoHome">
-          <span class="logo-mark" aria-hidden="true"><img class="logo-img" src="assets/logo-susan-school.jpg?v=4" alt="" width="44" height="44" decoding="async" /></span>
-          <span class="logo-text">Susan<span>School</span></span>
-        </a>
-        <p data-i18n="footerBrand">Children's storybooks, activity books, and creative learning materials for families — in English and Bahasa Indonesia.</p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <a href="#top" class="brand">
+            <span class="brand-mark">
+              <img
+                src="assets/logo-susan-school.jpg"
+                alt="Susan School Logo"
+                width="36"
+                height="36"
+              />
+            </span>
+            <span class="brand-wordmark">Susan School</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">
+            Joyful storybooks &amp; activity books for warm, screen-free family moments.
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <p class="micro-label" data-i18n="footer.explore">EXPLORE</p>
+            <a href="#catalog" data-i18n="nav.catalog">Catalog</a>
+            <a href="#library" data-i18n="nav.library">Library</a>
+            <a href="#about" data-i18n="nav.about">About</a>
+            <a href="#kontak" data-i18n="nav.contact">Contact</a>
+          </div>
+
+          <div class="footer-col">
+            <p class="micro-label" data-i18n="footer.platforms">PLATFORMS</p>
+            <a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer">Lynk.id (ID)</a>
+            <a href="#catalog" data-i18n="footer.kdp">Amazon KDP (EN)</a>
+          </div>
+
+          <div class="footer-col">
+            <p class="micro-label" data-i18n="footer.contact">CONTACT</p>
+            <a href="https://wa.me/6281390309438" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="tel:+6281390309438">+62 813-9030-9438</a>
+          </div>
+        </div>
       </div>
-      <nav class="footer-col" aria-label="Footer navigation" data-i18n-aria="footerNav">
-        <h3 data-i18n="footerExplore">Explore</h3>
-        <ul>
-          <li><a href="#beranda" data-i18n="navHome">Home</a></li>
-          <li><a href="#tentang" data-i18n="navAbout">About</a></li>
-          <li><a href="#koleksi" data-i18n="navCollections">Collections</a></li>
-          <li><a href="#keunggulan" data-i18n="navWhy">Why Us</a></li>
-          <li><a href="#cara-dapat" data-i18n="navHow">How to Get</a></li>
-          <li><a href="#library" data-i18n="navLibrary">Library</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col">
-        <h3 data-i18n="footerGet">Get the Books</h3>
-        <ul>
-          <li><a href="https://lynk.id/susan_school" target="_blank" rel="noopener noreferrer"><span data-i18n="footerId">🇮🇩 Indonesian Edition — Lynk.id</span></a></li>
-          <li><a href="https://kdp.amazon.com" target="_blank" rel="noopener noreferrer"><span>🌍 English Edition — Amazon KDP</span></a></li>
-        </ul>
-        <p class="footer-note" data-i18n="footerNote">Amazon KDP is the international storefront for the English Edition.</p>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">© 2026 Susan School. All rights reserved.</p>
+        <p data-i18n="footer.crafted">Published for families in English &amp; Bahasa Indonesia.</p>
       </div>
-      <div class="footer-col footer-contact">
-        <h3 data-i18n="contactKicker">Official Contact</h3>
-        <p class="footer-contact-person" data-i18n="contactPerson">Official contact person</p>
-        <a class="footer-phone" href="tel:+6281390309438" aria-label="Call Susan School at +62 813-9030-9438" data-i18n-aria="contactPhoneAria">&#128222; <span>+62 813-9030-9438</span></a>
-        <a class="btn btn-whatsapp btn-sm magnetic-btn footer-wa" href="https://wa.me/6281390309438" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp with Susan School at +62 813-9030-9438" data-i18n-aria="waAria"><svg class="wa-icon" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.4.7 4.7 1.9 6.7L3 29l6.7-1.8c1.9 1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.9S23.2 3 16 3z" fill="#fff" stroke="#1B1717" stroke-width="2" stroke-linejoin="round"/><path d="M12.3 9.6c-.3-.7-.6-.7-.9-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.4-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.4 6.8 6 3.4 1.3 4.1 1.1 4.8 1 .7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5l-2.7-1.3c-.4-.1-.6-.2-.9.2l-1.2 1.5c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7l-1.4-3.2z" fill="#25D366" stroke="#1B1717" stroke-width="1.2" stroke-linejoin="round"/></svg><span data-i18n="waBtn">Chat on WhatsApp</span></a>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p data-i18n-html="footerCopy">© <span id="year">2026</span> Susan School. Made with <span aria-hidden="true">💛</span><span class="sr-only">love</span> for families.</p>
-      <p class="footer-tag" data-i18n="footerTag">Kid-Friendly · Creative · ID &amp; EN</p>
     </div>
   </footer>
 
-
-  <!-- Library article reader -->
-  <div class="reader" id="articleReader" hidden>
-    <div class="reader-backdrop" data-reader-close></div>
-    <div class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle" tabindex="-1">
-      <button class="reader-close" id="readerClose" type="button" aria-label="Close article" data-i18n-aria="readerClose">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-      </button>
-      <div class="reader-scroll" id="readerScroll">
-        <div class="reader-meta" id="readerMeta"></div>
-        <h2 class="reader-title" id="readerTitle"></h2>
-        <div class="reader-body" id="readerBody"></div>
+  <!-- Editorial Article Reader Modal -->
+  <div
+    class="article-modal"
+    id="articleModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalArticleTitle"
+    aria-hidden="true"
+  >
+    <div class="article-modal-backdrop" id="articleModalBackdrop"></div>
+    <div class="article-modal-sheet">
+      <div class="article-modal-bar">
+        <div class="modal-meta-inline" id="modalArticleMeta"></div>
+        <div class="modal-bar-controls">
+          <div class="lang-toggle lang-toggle-sm" role="group" aria-label="Article language switcher">
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang-btn="id" aria-pressed="false">ID</button>
+          </div>
+          <button type="button" class="modal-close-btn" id="articleModalClose" aria-label="Close article">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="article-modal-content">
+        <h2 class="modal-article-title" id="modalArticleTitle"></h2>
+        <p class="modal-article-summary" id="modalArticleSummary"></p>
+        <div class="modal-article-rule" aria-hidden="true"></div>
+        <div class="modal-article-body" id="modalArticleBody"></div>
       </div>
     </div>
   </div>
 
-  <!-- Back to top -->
-  <button class="back-to-top magnetic-btn" id="backToTop" type="button" aria-label="Back to top" data-i18n-aria="backTop">
-    <svg viewBox="0 0 48 64" width="30" height="40" aria-hidden="true">
-      <path d="M24 2c10 8 14 22 11 36H13C10 24 14 10 24 2z" fill="#fff" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="24" cy="22" r="6" fill="#8C70F9" stroke="#1B1717" stroke-width="2.5"/>
-      <path d="M13 30L4 44l9-3zM35 30l9 14-9-3z" fill="#FDDE56" stroke="#1B1717" stroke-width="3" stroke-linejoin="round"/>
-      <path class="flame" d="M18 39c-3 7-1 14 6 20 7-6 9-13 6-20z" fill="#FDDE56" stroke="#1B1717" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Minimalist Floating Back-to-Top Pill Button -->
+  <button
+    type="button"
+    class="back-to-top magnetic"
+    id="backToTop"
+    aria-label="Back to top"
+  >
+    <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M9 14V4M5 8l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
+    <span data-i18n="common.top">Top</span>
   </button>
 
-  <script src="articles.js?v=4" defer></script>
-  <script src="script.js?v=4" defer></script>
+  <script src="articles.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
