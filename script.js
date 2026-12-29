@@ -216,7 +216,12 @@
 
   /* ---------- 1. Magnetic buttons ---------- */
   function initMagnetic() {
-    $$(".magnetic-btn").forEach((el) => {
+    $$(".magnetic-btn").forEach(bindMagnetic);
+  }
+  function bindMagnetic(el) {
+    if (el.dataset.magneticBound) return;
+    el.dataset.magneticBound = "1";
+    {
       let raf = null;
       let tx = 0, ty = 0, cx = 0, cy = 0;
       const strength = el.classList.contains("back-to-top") ? 0.45 : 0.32;
@@ -256,7 +261,7 @@
         tx = 0; ty = 0;
         kick();
       });
-    });
+    }
   }
   initMagnetic();
 
@@ -272,16 +277,25 @@
     return { r, x, y };
   }
 
-  $$(".spotlight-card").forEach((card) => {
+    $$(".spotlight-card").forEach(bindSpotlight);
+  function bindSpotlight(card) {
+    if (card.dataset.spotBound) return;
+    card.dataset.spotBound = "1";
+    {
     card.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       setSpot(card, e);
       card.classList.add("is-lit");
     });
     card.addEventListener("pointerleave", () => card.classList.remove("is-lit"));
-  });
+  }
+  }
 
-  $$(".tilt-card").forEach((card) => {
+    $$(".tilt-card").forEach(bindTilt);
+  function bindTilt(card) {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = "1";
+    {
     let raf = null;
     let targetRX = 0, targetRY = 0, rx = 0, ry = 0, lift = 0, targetLift = 0;
     const maxTilt = 9;
@@ -319,7 +333,8 @@
       targetRX = 0; targetRY = 0; targetLift = 0;
       kick();
     });
-  });
+  }
+  }
 
   /* Bento eyes follow the cursor */
   const eyesTile = $(".bento-b");
@@ -417,7 +432,7 @@
   const I18N = {
     en: {
       title: "Susan School — Storybooks, Activities & Creative Learning for Families",
-      description: "Susan School: a family-friendly home for children's storybooks, activity books, and creative learning materials. English Editions on Amazon KDP, Indonesian Editions on Lynk.id.",
+      description: "Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Thoughtfully crafted to spark curiosity through play and inspire meaningful, screen-free family moments.",
       skip: "Skip to content",
       logoHome: "Susan School — back to top",
       navMain: "Main navigation",
@@ -434,6 +449,39 @@
       navWhy: "Why Us",
       navHow: "How to Get",
       navContact: "Contact",
+      navLibrary: "Library",
+      logoAlt: "Susan School official logo",
+      prodKicker: "New <em>Releases</em>",
+      prodTitle: "Meet our newest <em>books</em>",
+      prodLead: "The Indonesian launch edition is free on Lynk.id. The English Edition on Amazon KDP is coming soon.",
+      freeBadge: "FREE",
+      freeBadgeSub: "Lynk.id launch",
+      getFreeLynk: "Get it FREE on Lynk.id",
+      enComingSoon: "English Edition · Coming Soon",
+      miloTag: "Picture Storybook",
+      miloText: "A warm picture storybook about Milo and a happy family picnic day, made for reading aloud together.",
+      miloPosterAlt: "Social media ad poster for Milo's Family Picnic Day",
+      miloLynkAria: "Get Milo's Family Picnic Day free on Lynk.id",
+      miloKdpAria: "English Edition of Milo's Family Picnic Day on Amazon KDP, coming soon",
+      gardenTag: "Trace & Color Activity Book",
+      gardenText: "A tracing and coloring activity book that invites little ones to practice lines, colors, and creativity in a cheerful garden.",
+      gardenPosterAlt: "Social media ad poster for Trace & Color: Happy Garden Adventure",
+      gardenLynkAria: "Get Trace & Color: Happy Garden Adventure free on Lynk.id",
+      gardenKdpAria: "English Edition of Trace & Color: Happy Garden Adventure on Amazon KDP, coming soon",
+      catHeading: "Browse by <em>category</em>",
+      libKicker: "Daily Parenting <em>News</em>",
+      libTitle: "Susan School <em>Library</em>",
+      libLead: "Warm, practical parenting reads for families with little ones — a new article every day.",
+      libToday: "Today's Parenting Read",
+      libArchive: "Library Archive",
+      libRead: "Read Full Article",
+      libReadAria: "Read full article: ",
+      libLatest: "Latest",
+      libCountOne: "article",
+      libCountMany: "articles",
+      libEmpty: "New parenting articles are coming soon.",
+      readerClose: "Close article",
+      tipLabel: "Tip",
       contactKicker: "Official Contact",
       contactTitle: "Say hello to <em>Susan School</em>",
       contactText: "Questions about our books or collaborations? Message us on WhatsApp!",
@@ -458,7 +506,7 @@
       stickerRead: "Read Together!",
       aboutKicker: "About <em>Susan School</em>",
       aboutTitle: "Where stories, colors, and curiosity <em>meet</em>",
-      aboutLead: "Susan School is a family-friendly home for children's storybooks, activity books, and creative learning materials. We believe reading and playing together is a simple way to grow imagination, language, and family closeness.",
+      aboutLead: "Susan School creates joyful, heartwarming early childhood storybooks and activity books—covering drawing, coloring, line tracing, and early reading. Thoughtfully crafted to spark curiosity through play and inspire meaningful, screen-free family moments.",
       ap1Title: "Warm stories",
       ap1Text: "Picture storybooks that invite children to imagine.",
       ap2Title: "Joyful activities",
@@ -515,7 +563,7 @@
     },
     id: {
       title: "Susan School — Buku Cerita, Aktivitas & Belajar Kreatif untuk Keluarga",
-      description: "Susan School: platform buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga. Edisi Bahasa Indonesia di Lynk.id, English Edition di Amazon KDP.",
+      description: "Susan School menghadirkan buku cerita dan buku aktivitas pendidikan anak usia dini (menggambar, mewarnai, menarik garis, dan literasi dini) yang hangat, ceria, dan penuh makna. Dirancang untuk membantu anak belajar sambil bermain serta menciptakan momen kebersamaan keluarga yang seru tanpa gadget.",
       skip: "Lewati ke konten",
       logoHome: "Susan School — kembali ke atas",
       navMain: "Navigasi utama",
@@ -532,6 +580,39 @@
       navWhy: "Keunggulan",
       navHow: "Cara Dapat",
       navContact: "Kontak",
+      navLibrary: "Perpustakaan",
+      logoAlt: "Logo resmi Susan School",
+      prodKicker: "Rilisan <em>Terbaru</em>",
+      prodTitle: "Kenalan dengan buku <em>terbaru</em> kami",
+      prodLead: "Edisi peluncuran bahasa Indonesia gratis di Lynk.id. English Edition di Amazon KDP segera hadir.",
+      freeBadge: "GRATIS",
+      freeBadgeSub: "Peluncuran Lynk.id",
+      getFreeLynk: "Dapatkan GRATIS di Lynk.id",
+      enComingSoon: "English Edition · Segera Hadir",
+      miloTag: "Buku Cerita Bergambar",
+      miloText: "Buku cerita bergambar yang hangat tentang Milo dan hari piknik keluarga yang menyenangkan, cocok untuk dibacakan bersama.",
+      miloPosterAlt: "Poster iklan media sosial Hari Piknik Keluarga Milo",
+      miloLynkAria: "Dapatkan Hari Piknik Keluarga Milo gratis di Lynk.id",
+      miloKdpAria: "English Edition Hari Piknik Keluarga Milo di Amazon KDP, segera hadir",
+      gardenTag: "Buku Aktivitas Mewarnai & Menarik Garis",
+      gardenText: "Buku aktivitas menarik garis dan mewarnai yang mengajak si kecil berlatih garis, warna, dan kreativitas di kebun yang ceria.",
+      gardenPosterAlt: "Poster iklan media sosial Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria",
+      gardenLynkAria: "Dapatkan Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria gratis di Lynk.id",
+      gardenKdpAria: "English Edition Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria di Amazon KDP, segera hadir",
+      catHeading: "Jelajahi per <em>kategori</em>",
+      libKicker: "Berita Parenting <em>Harian</em>",
+      libTitle: "<em>Perpustakaan</em> Susan School",
+      libLead: "Bacaan parenting yang hangat dan praktis untuk keluarga dengan si kecil — artikel baru setiap hari.",
+      libToday: "Berita Parenting Hari Ini",
+      libArchive: "Daftar Perpustakaan",
+      libRead: "Baca Selengkapnya",
+      libReadAria: "Baca selengkapnya: ",
+      libLatest: "Terbaru",
+      libCountOne: "artikel",
+      libCountMany: "artikel",
+      libEmpty: "Artikel parenting baru segera hadir.",
+      readerClose: "Tutup artikel",
+      tipLabel: "Tips",
       contactKicker: "Kontak Resmi",
       contactTitle: "Sapa <em>Susan School</em>",
       contactText: "Ada pertanyaan soal buku atau kerja sama? Hubungi kami lewat WhatsApp!",
@@ -556,7 +637,7 @@
       stickerRead: "Baca Bareng!",
       aboutKicker: "Tentang <em>Susan School</em>",
       aboutTitle: "Tempat cerita, warna, dan rasa ingin tahu <em>bertemu</em>",
-      aboutLead: "Susan School adalah platform buku cerita anak, buku aktivitas, dan materi belajar kreatif yang ramah keluarga. Kami percaya waktu membaca dan bermain bersama adalah cara sederhana untuk menumbuhkan imajinasi, bahasa, dan kedekatan keluarga.",
+      aboutLead: "Susan School menghadirkan buku cerita dan buku aktivitas pendidikan anak usia dini (menggambar, mewarnai, menarik garis, dan literasi dini) yang hangat, ceria, dan penuh makna. Dirancang untuk membantu anak belajar sambil bermain serta menciptakan momen kebersamaan keluarga yang seru tanpa gadget.",
       ap1Title: "Cerita yang hangat",
       ap1Text: "Buku cerita bergambar yang mengajak anak berimajinasi.",
       ap2Title: "Aktivitas yang menyenangkan",
@@ -674,6 +755,8 @@
 
     const yearEl = $("#year");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    applyProductLanguage();
+    renderLibrary();
     document.documentElement.classList.remove("i18n-pending");
   }
 
@@ -698,6 +781,184 @@
       btn.addEventListener("click", () => switchLanguage(btn.getAttribute("data-lang")));
     });
   }
+
+
+  /* ---------- Product links (drop exact product URLs here) ---------- */
+  const PRODUCT_URLS = {
+    milo:   { lynk: "https://lynk.id/susan_school/j3yjdjl6pkxy", kdp: "https://kdp.amazon.com" },
+    garden: { lynk: "https://lynk.id/susan_school/7271j1jg876r", kdp: "https://kdp.amazon.com" }
+  };
+  const PRODUCT_TITLES = {
+    milo:   { en: "Milo's Family Picnic Day", id: "Hari Piknik Keluarga Milo" },
+    garden: { en: "Trace & Color: Happy Garden Adventure", id: "Ayo Mewarnai & Menarik Garis: Petualangan Kebun Ceria" }
+  };
+  function applyProductLinks() {
+    $$("[data-product-link]").forEach((a) => {
+      const p = PRODUCT_URLS[a.getAttribute("data-product-link")];
+      const store = a.getAttribute("data-store");
+      if (p && p[store]) a.setAttribute("href", p[store]);
+    });
+  }
+  applyProductLinks();
+
+  function applyProductLanguage() {
+    $$("[data-product-title]").forEach((el) => {
+      const tt = PRODUCT_TITLES[el.getAttribute("data-product-title")];
+      if (tt) el.textContent = tt[currentLang] || tt.en;
+    });
+    $$("[data-poster-en]").forEach((img) => {
+      const src = img.getAttribute(currentLang === "id" ? "data-poster-id" : "data-poster-en");
+      if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
+    });
+    $$("[data-i18n-alt]").forEach((img) => {
+      const v = t(img.getAttribute("data-i18n-alt"));
+      if (v) img.setAttribute("alt", decodeEntities(v));
+    });
+  }
+
+  /* Bind magnetic / spotlight / tilt to elements created after load */
+  function bindDynamicEffects(root) {
+    $$(".magnetic-btn", root).forEach(bindMagnetic);
+    $$(".spotlight-card", root).forEach(bindSpotlight);
+    $$(".tilt-card", root).forEach(bindTilt);
+  }
+
+  /* ---------- Library: daily parenting news + archive ---------- */
+  const ARTICLES = (Array.isArray(window.SUSAN_ARTICLES) ? window.SUSAN_ARTICLES.slice() : [])
+    .filter((a) => a && a.id && a.title)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const featuredEl = $("#libraryFeatured");
+  const archiveEl = $("#libraryArchive");
+  const countEl = $("#libraryCount");
+  const reader = $("#articleReader");
+  const readerPanel = reader ? $(".reader-panel", reader) : null;
+  const readerScroll = $("#readerScroll");
+  let openArticleId = null;
+  let lastFocus = null;
+
+  function L(obj) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    return obj[currentLang] || obj.en || "";
+  }
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  function formatDate(iso) {
+    const d = new Date(String(iso) + "T00:00:00");
+    if (isNaN(d.getTime())) return esc(iso);
+    try {
+      return d.toLocaleDateString(currentLang === "id" ? "id-ID" : "en-US", { day: "numeric", month: "long", year: "numeric" });
+    } catch (e) {
+      return esc(iso);
+    }
+  }
+  function metaHtml(a, latest) {
+    return (latest ? '<span class="lib-pill lib-pill-latest">' + esc(t("libLatest")) + "</span>" : "") +
+      '<time class="lib-date" datetime="' + esc(a.date) + '">' + formatDate(a.date) + "</time>" +
+      (a.category ? '<span class="lib-pill lib-pill-cat">' + esc(L(a.category)) + "</span>" : "") +
+      (a.readTime ? '<span class="lib-readtime">' + esc(L(a.readTime)) + "</span>" : "");
+  }
+
+  function renderLibrary() {
+    if (!featuredEl || !archiveEl) return;
+    if (!ARTICLES.length) {
+      featuredEl.innerHTML = '<p class="lead center">' + esc(t("libEmpty")) + "</p>";
+      archiveEl.innerHTML = "";
+      if (countEl) countEl.textContent = "";
+      return;
+    }
+    const top = ARTICLES[0];
+    featuredEl.innerHTML =
+      '<article class="lib-featured-card tilt-card spotlight-card reveal is-visible" data-article="' + esc(top.id) + '">' +
+        '<div class="card-glow" aria-hidden="true"></div>' +
+        '<div class="card-glare" aria-hidden="true"></div>' +
+        '<div class="lib-featured-art" aria-hidden="true">' +
+          '<img class="lib-featured-logo" src="assets/logo-susan-school.jpg?v=4" alt="" width="150" height="150" loading="lazy" decoding="async" />' +
+          '<span class="lib-featured-emoji">☔ 📚 🖍️</span>' +
+        "</div>" +
+        '<div class="lib-featured-copy">' +
+          '<p class="lib-today-label"><span aria-hidden="true">✨</span> ' + esc(t("libToday")) + "</p>" +
+          '<div class="lib-meta">' + metaHtml(top, false) + "</div>" +
+          '<h3 class="lib-featured-title">' + esc(L(top.title)) + "</h3>" +
+          '<p class="lib-featured-summary">' + esc(L(top.summary)) + "</p>" +
+          '<button type="button" class="btn btn-coral magnetic-btn lib-read-btn" data-open-article="' + esc(top.id) + '" aria-label="' + esc(t("libReadAria") + L(top.title)) + '">' +
+            "<span>" + esc(t("libRead")) + '</span> <span aria-hidden="true">→</span></button>' +
+        "</div>" +
+      "</article>";
+
+    archiveEl.innerHTML = ARTICLES.map((a, i) =>
+      '<article class="lib-item spotlight-card reveal is-visible" data-article="' + esc(a.id) + '">' +
+        '<div class="card-glow" aria-hidden="true"></div>' +
+        '<div class="lib-meta">' + metaHtml(a, i === 0) + "</div>" +
+        '<h4 class="lib-item-title"><button type="button" class="lib-item-btn" data-open-article="' + esc(a.id) + '" aria-label="' + esc(t("libReadAria") + L(a.title)) + '">' + esc(L(a.title)) + "</button></h4>" +
+        '<p class="lib-item-summary">' + esc(L(a.summary)) + "</p>" +
+        '<span class="lib-item-more" aria-hidden="true">' + esc(t("libRead")) + " →</span>" +
+      "</article>"
+    ).join("");
+
+    if (countEl) countEl.textContent = ARTICLES.length + " " + t(ARTICLES.length === 1 ? "libCountOne" : "libCountMany");
+    bindDynamicEffects(featuredEl);
+    bindDynamicEffects(archiveEl);
+    if (openArticleId) renderReader();
+  }
+
+  function renderBlock(b) {
+    if (!b) return "";
+    if (typeof b === "string") return "<p>" + esc(b) + "</p>";
+    if (b.type === "h") return "<h3>" + esc(b.text) + "</h3>";
+    if (b.type === "list") return "<ul>" + (b.items || []).map((it) => "<li>" + esc(it) + "</li>").join("") + "</ul>";
+    if (b.type === "tip") return '<p class="reader-tip"><strong>' + esc(t("tipLabel")) + ":</strong> " + esc(b.text) + "</p>";
+    return "<p>" + esc(b.text) + "</p>";
+  }
+  function renderReader() {
+    const a = ARTICLES.find((x) => x.id === openArticleId);
+    if (!a || !reader) return;
+    $("#readerMeta").innerHTML = metaHtml(a, false);
+    $("#readerTitle").textContent = L(a.title);
+    const body = (a.body && (a.body[currentLang] || a.body.en)) || [];
+    $("#readerBody").innerHTML = body.map(renderBlock).join("");
+  }
+  function openArticle(id, trigger) {
+    if (!reader || !ARTICLES.some((x) => x.id === id)) return;
+    openArticleId = id;
+    lastFocus = trigger || document.activeElement;
+    renderReader();
+    reader.hidden = false;
+    document.body.classList.add("reader-open");
+    if (readerScroll) readerScroll.scrollTop = 0;
+    requestAnimationFrame(() => reader.classList.add("is-open"));
+    const closeBtn = $("#readerClose");
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  }
+  function closeArticle() {
+    if (!reader || reader.hidden) return;
+    reader.classList.remove("is-open");
+    document.body.classList.remove("reader-open");
+    openArticleId = null;
+    const finish = () => { if (!openArticleId) reader.hidden = true; };
+    if (reduceMotion.matches) finish(); else window.setTimeout(finish, 220);
+    if (lastFocus && typeof lastFocus.focus === "function" && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", (e) => {
+    const opener = e.target.closest("[data-open-article]");
+    if (opener) { openArticle(opener.getAttribute("data-open-article"), opener); return; }
+    const item = e.target.closest(".lib-item");
+    if (item && !e.target.closest("a")) { openArticle(item.getAttribute("data-article"), $(".lib-item-btn", item)); return; }
+    if (reader && !reader.hidden && e.target.closest("[data-reader-close], #readerClose")) closeArticle();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (!reader || reader.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); closeArticle(); return; }
+    if (e.key === "Tab" && readerPanel) {
+      const f = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', readerPanel).filter((el) => el.offsetParent !== null);
+      if (!f.length) { e.preventDefault(); readerPanel.focus(); return; }
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !readerPanel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
 
   initLanguage();
 })();
