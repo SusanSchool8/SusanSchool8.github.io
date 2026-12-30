@@ -23,6 +23,46 @@
    ========================================================= */
 window.SUSAN_ARTICLES = [
   {
+    id: "screen-use-context-early-childhood-2026-12-30",
+    date: "2026-12-30",
+    category: { en: "Screen-Free Parenting", id: "Parenting Bebas Layar" },
+    readTime: { en: "3 min read", id: "3 menit baca" },
+    title: {
+      en: "Not Just How Long: When and Where Kids Use Screens Matters Too",
+      id: "Bukan Cuma Berapa Lama: Kapan & Di Mana Anak Menonton Layar Juga Penting"
+    },
+    summary: {
+      en: "A study of 2,569 children in Hungary found that both the length of toddlers' screen time and the situations it happens in were linked to their development at age 3. Here are four simple screen-free habits to try at home.",
+      id: "Studi terhadap 2.569 anak di Hungaria menemukan bahwa durasi dan situasi saat balita menatap layar berkaitan dengan tumbuh kembang mereka di usia 3 tahun. Ini empat kebiasaan sederhana bebas layar yang bisa dicoba di rumah."
+    },
+    body: {
+      en: [
+        { type: "p", text: "A long-term study of 2,569 children in Hungary (Cohort '18 Growing Up in Hungary) found that by 18 months, toddlers already averaged about 86 minutes of screen time a day. Only 14% had no screen exposure on a typical day." },
+        { type: "p", text: "More screen time was linked to higher odds of delays at age 3 in communication, fine motor, problem-solving, and personal-social skills. Context mattered as well: screens given during chores, meals, bedtime, or to soothe the child were also linked to delays, especially in fine motor and problem-solving skills." },
+        { type: "h", text: "Practical tips for parents" },
+        { type: "list", items: [
+          "Keep mealtimes screen-free. Chat with your child about the colors, tastes, and shapes of their food. It's fun language practice.",
+          "Switch screens off at least 1 hour before bed. Read a picture book or sing together instead.",
+          "When your child is upset, try calming them without a screen first: hug them, take slow breaths together, or name the feeling (\"You feel frustrated, don't you?\"). This helps children learn to manage their emotions.",
+          "When you're busy at home, keep a \"play basket\" ready with blocks, crayons, or playdough. It builds fine motor skills and creativity without screens."
+        ] },
+        { type: "tip", text: "Source: Frontiers in Public Health (17 November 2026), \"Beyond screen time: how screen use context is associated with developmental outcomes in early childhood\" (https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1934086/full). Note: the study relies on maternal reports and shows associations, not direct cause and effect." }
+      ],
+      id: [
+        { type: "p", text: "Sebuah studi jangka panjang di Hungaria terhadap 2.569 anak (Cohort '18 Growing Up in Hungary) menemukan bahwa pada usia 18 bulan, anak rata-rata sudah menatap layar sekitar 86 menit per hari. Hanya 14% anak yang tidak terpapar layar sama sekali dalam sehari." },
+        { type: "p", text: "Waktu layar yang lebih panjang berkaitan dengan risiko keterlambatan di usia 3 tahun pada kemampuan komunikasi, motorik halus, pemecahan masalah, dan sosial-personal. Selain lamanya, situasi saat anak memakai layar juga berpengaruh. Layar yang diberikan saat orang tua mengerjakan pekerjaan rumah, saat makan, menjelang tidur, atau untuk menenangkan anak juga berkaitan dengan keterlambatan, terutama pada motorik halus dan pemecahan masalah." },
+        { type: "h", text: "Tips praktis untuk Ayah & Bunda" },
+        { type: "list", items: [
+          "Jadikan waktu makan bebas layar. Ajak anak mengobrol tentang warna, rasa, dan bentuk makanannya. Ini latihan bahasa yang menyenangkan.",
+          "Matikan layar minimal 1 jam sebelum tidur. Ganti dengan membacakan buku cerita atau bernyanyi bersama.",
+          "Saat anak rewel, coba tenangkan dulu tanpa layar: peluk, ajak tarik napas, atau beri nama perasaannya (\"Kamu sedang kesal, ya?\"). Cara ini membantu anak belajar mengelola emosi.",
+          "Saat Bunda sibuk di rumah, siapkan \"keranjang main\" berisi balok, krayon, atau playdough. Kegiatan ini melatih motorik halus dan kreativitas tanpa layar."
+        ] },
+        { type: "tip", text: "Sumber: Frontiers in Public Health (17 November 2026), \"Beyond screen time: how screen use context is associated with developmental outcomes in early childhood\" (https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1934086/full). Catatan: penelitian ini memakai laporan ibu dan menunjukkan keterkaitan, bukan sebab-akibat langsung." }
+      ]
+    }
+  },
+  {
     id: "rainy-day-creative-family-moments-2026-12-29",
     date: "2026-12-29",
     category: { en: "Reading & Creativity", id: "Membaca & Kreativitas" },
