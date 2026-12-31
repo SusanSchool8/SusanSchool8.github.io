@@ -1105,7 +1105,7 @@ button {
 
 .books-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
 }
 
@@ -1855,6 +1855,34 @@ button {
 
 .reveal-delay-2 {
   transition-delay: 0.16s;
+}
+
+@media (min-width: 1101px) {
+  .books-grid .book-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .books-grid .book-card-media {
+    width: 100%;
+    max-width: 320px;
+    align-self: center;
+  }
+
+  .books-grid .book-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .books-grid .book-card-footer {
+    margin-top: auto;
+  }
+
+  .books-grid .book-card-title {
+    font-size: 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -89,7 +89,7 @@
         miloShort: "Milo's Family Picnic",
         gardenShort: "Happy Garden Adventure",
         visitStore: "All Lynk.id Releases",
-        allLabel: "COMPLETE CATALOG · AVAILABLE FREE NOW"
+        allLabel: "COMPLETE CATALOG · AVAILABLE NOW"
       },
       editions: {
         lynkKicker: "INDONESIAN DIGITAL · LYNK.ID",
@@ -135,6 +135,15 @@
           ben2Title: "Joyful Garden Scenes",
           ben2Sub: "Friendly nature art ready for crayons",
           cta: "Get Free on Lynk.id"
+        },
+        kausKaki: {
+          cardMeta: "PICTURE STORYBOOK · AGES 3–4",
+          title: "Where Is Pom's Other Sock?",
+          shortDesc:
+            "Pom is looking everywhere for the yellow sock. Invite your little one to join the search and guess where the sock is hiding.",
+          badge: "LYNK.ID (ID) · Rp9.000",
+          edition: "14-page PDF e-book · Indonesian edition only",
+          cta: "Buy on Lynk.id"
         }
       },
       craft: {
@@ -241,7 +250,7 @@
         miloShort: "Hari Piknik Keluarga Milo",
         gardenShort: "Petualangan Kebun Ceria",
         visitStore: "Semua Rilis Lynk.id",
-        allLabel: "KATALOG LENGKAP · TERSEDIA GRATIS SEKARANG"
+        allLabel: "KATALOG LENGKAP · TERSEDIA SEKARANG"
       },
       editions: {
         lynkKicker: "DIGITAL INDONESIA · LYNK.ID",
@@ -287,6 +296,15 @@
           ben2Title: "Ilustrasi Kebun yang Ceria",
           ben2Sub: "Gambar alam ramah anak siap diwarnai",
           cta: "Unduh Gratis di Lynk.id"
+        },
+        kausKaki: {
+          cardMeta: "BUKU CERITA BERGAMBAR · USIA 3–4 TAHUN",
+          title: "Ke Mana Kaus Kaki Pom?",
+          shortDesc:
+            "Pom mencari kaus kaki kuningnya ke mana-mana. Ajak si kecil ikut mencari dan menebak di mana kaus kaki itu bersembunyi.",
+          badge: "LYNK.ID (ID) · Rp9.000",
+          edition: "E-book PDF 14 halaman · Edisi bahasa Indonesia saja",
+          cta: "Beli di Lynk.id"
         }
       },
       craft: {
