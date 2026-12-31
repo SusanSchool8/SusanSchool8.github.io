@@ -23,6 +23,82 @@
    ========================================================= */
 window.SUSAN_ARTICLES = [
   {
+    "id": "dialogic-reading-storytellers-2026-12-31",
+    "date": "2026-12-31",
+    "category": {
+      "en": "Reading & Storytelling",
+      "id": "Membaca & Bercerita"
+    },
+    "readTime": {
+      "en": "3 min read",
+      "id": "3 menit baca"
+    },
+    "title": {
+      "en": "Let Your Little One Tell the Story: Dialogic Reading Builds Stronger Young Storytellers",
+      "id": "Ajak Si Kecil Ikut Bercerita: Membaca Dialogis Bikin Anak Lebih Pintar Menyusun Cerita"
+    },
+    "summary": {
+      "en": "A systematic review and meta-analysis in Frontiers in Education (published June 19, 2026), pooling 16 experimental studies with more than 1,800 preschoolers, found that dialogic reading (sharing a book while inviting the child to ask, answer, and retell) has a meaningful positive effect on children's narrative skills.",
+      "id": "Kajian sistematis dan meta-analisis di jurnal Frontiers in Education (terbit 19 Juni 2026) yang merangkum 16 studi eksperimental dengan total lebih dari 1.800 anak prasekolah menemukan bahwa dialogic reading (membaca dialogis), yaitu membaca buku bersama sambil mengajak anak bertanya, menjawab, dan menceritakan ulang, memberi pengaruh positif yang nyata pada kemampuan bercerita (naratif) anak."
+    },
+    "body": {
+      "en": [
+        {
+          "type": "p",
+          "text": "A systematic review and meta-analysis in Frontiers in Education (published June 19, 2026), pooling 16 experimental studies with more than 1,800 preschoolers, found that dialogic reading (sharing a book while inviting the child to ask, answer, and retell) has a meaningful positive effect on children's narrative skills. The biggest gains were in building a story's structure (beginning, middle, end) and in cause-and-effect reasoning (\"why did that happen?\"). Storytelling skills in the preschool years are a key predictor of later reading comprehension and school success."
+        },
+        {
+          "type": "h",
+          "text": "4 Practical Tips for Parents"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Pause and ask. Mid-page, ask \"What do you think happens next?\" or \"Why is she sad?\" Give your child time to think before answering.",
+            "Repeat and expand. If your child says \"The cat ran,\" reply, \"Yes, the cat ran fast because the thunder scared it!\" This builds vocabulary and models cause and effect.",
+            "Let your child be the storyteller. When you finish, ask your little one to retell the story in their own words using the pictures: what happened at the beginning, the middle, and the end.",
+            "Connect it to real life. \"Have you ever felt scared like him? What did you do?\" Stories become more meaningful, and your bond grows stronger, no screen needed."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Note: The review also found that digital/robotic formats appeared to show larger effects, but the authors stress this should be read with caution because few studies used them. The heart of it is still warm, two-way conversation between parent and child."
+        },
+        {
+          "type": "p",
+          "text": "Source: \"The effect of dialogic reading interventions on narrative skills in the preschool period: a systematic review,\" Frontiers in Education, June 19, 2026 — https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1817388/full"
+        }
+      ],
+      "id": [
+        {
+          "type": "p",
+          "text": "Kajian sistematis dan meta-analisis di jurnal Frontiers in Education (terbit 19 Juni 2026) yang merangkum 16 studi eksperimental dengan total lebih dari 1.800 anak prasekolah menemukan bahwa dialogic reading (membaca dialogis), yaitu membaca buku bersama sambil mengajak anak bertanya, menjawab, dan menceritakan ulang, memberi pengaruh positif yang nyata pada kemampuan bercerita (naratif) anak. Pengaruh terbesar terlihat pada kemampuan menyusun alur cerita (awal–tengah–akhir) dan penalaran sebab-akibat (\"kenapa itu terjadi?\"). Kemampuan bercerita di usia prasekolah adalah salah satu prediktor penting pemahaman membaca dan prestasi belajar anak di kemudian hari."
+        },
+        {
+          "type": "h",
+          "text": "4 Tips Praktis untuk Ayah & Bunda"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Berhenti sejenak dan bertanya. Di tengah halaman, tanyakan, \"Menurutmu, nanti apa yang terjadi?\" atau \"Kenapa dia sedih, ya?\" Beri anak waktu untuk berpikir sebelum menjawab.",
+            "Ulangi dan kembangkan jawaban anak. Kalau anak bilang \"Kucingnya lari,\" sambut dengan \"Iya, kucingnya lari cepat karena takut sama suara petir!\" Ini menambah kosakata dan menunjukkan hubungan sebab-akibat.",
+            "Biarkan anak menjadi pencerita. Setelah selesai, minta si kecil menceritakan ulang dengan kata-katanya sendiri sambil melihat gambar: apa yang terjadi di awal, di tengah, dan di akhir.",
+            "Hubungkan dengan pengalaman sehari-hari. \"Kamu pernah takut juga seperti dia? Waktu itu kamu ngapain?\" Cerita jadi lebih bermakna dan bonding Ayah/Bunda dengan anak makin erat, tanpa perlu gadget."
+          ]
+        },
+        {
+          "type": "tip",
+          "text": "Catatan: Studi ini juga melihat bahwa metode digital/robotik tampak memberi efek lebih besar, tetapi penulis menegaskan temuan itu perlu ditafsirkan hati-hati karena jumlah studinya masih sedikit. Kuncinya tetap interaksi hangat dan percakapan dua arah antara orang tua dan anak."
+        },
+        {
+          "type": "p",
+          "text": "Sumber: \"The effect of dialogic reading interventions on narrative skills in the preschool period: a systematic review\", Frontiers in Education, 19 Juni 2026 — https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1817388/full"
+        }
+      ]
+    }
+  },
+  {
     id: "screen-use-context-early-childhood-2026-12-30",
     date: "2026-12-30",
     category: { en: "Screen-Free Parenting", id: "Parenting Bebas Layar" },
