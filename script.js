@@ -136,6 +136,15 @@
           ben2Sub: "Friendly nature art ready for crayons",
           cta: "Get Free on Lynk.id"
         },
+        pancakeLucu: {
+          cardMeta: "PICTURE STORYBOOK · AGES 3–4",
+          title: "The Wiggly-Waggly Pancakes",
+          shortDesc:
+            "Tavi wants a moon-shaped pancake, but the one that comes out of Dad's pan is an odd shape. Join Tavi and Pom's family for a breakfast full of laughter.",
+          badge: "LYNK.ID (ID) · Rp9.000",
+          edition: "14-page PDF e-book · Indonesian edition only",
+          cta: "Buy on Lynk.id"
+        },
         kausKaki: {
           cardMeta: "PICTURE STORYBOOK · AGES 3–4",
           title: "Where Is Pom's Other Sock?",
@@ -296,6 +305,15 @@
           ben2Title: "Ilustrasi Kebun yang Ceria",
           ben2Sub: "Gambar alam ramah anak siap diwarnai",
           cta: "Unduh Gratis di Lynk.id"
+        },
+        pancakeLucu: {
+          cardMeta: "BUKU CERITA BERGAMBAR · USIA 3–4 TAHUN",
+          title: "Pancake Lucu di Pagi Hari",
+          shortDesc:
+            "Tavi ingin pancake berbentuk bulan, tetapi yang keluar dari wajan Papa justru berbentuk aneh. Ikuti sarapan keluarga Tavi dan Pom yang penuh tawa.",
+          badge: "LYNK.ID (ID) · Rp9.000",
+          edition: "E-book PDF 14 halaman · Edisi bahasa Indonesia saja",
+          cta: "Beli di Lynk.id"
         },
         kausKaki: {
           cardMeta: "BUKU CERITA BERGAMBAR · USIA 3–4 TAHUN",
