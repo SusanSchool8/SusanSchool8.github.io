@@ -24,6 +24,74 @@
          { type: "tip",  text: "..." }            highlighted tip
    ========================================================= */
 window.SUSAN_ARTICLES = [
+{
+  "id": "understanding-child-emotions-2027-01-01",
+  "date": "2027-01-01",
+  "category": {
+    "en": "Emotions & Connection",
+    "id": "Emosi & Kedekatan"
+  },
+  "readTime": {
+    "en": "3 min read",
+    "id": "3 menit baca"
+  },
+  "title": {
+    "en": "Your Child Is Easiest to Read by Those Closest: New Research on Understanding Children's Emotions",
+    "id": "Si Kecil Paling Mudah Dibaca oleh Orang Terdekat: Riset Baru tentang Memahami Emosi Anak"
+  },
+  "summary": {
+    "en": "A new study in the Journal of Experimental Child Psychology found that parents and children read each other's emotional expressions more accurately than they read the expressions of strangers.",
+    "id": "Sebuah riset baru di Journal of Experimental Child Psychology menemukan bahwa orang tua dan anak saling membaca ekspresi emosi dengan lebih tepat dibandingkan saat membaca ekspresi orang yang tidak dikenal."
+  },
+  "body": {
+    "en": [
+      {
+        "type": "p",
+        "text": "A new study in the Journal of Experimental Child Psychology found that parents and children read each other's emotional expressions more accurately than they read the expressions of strangers. The researchers came from Adelaide University, the University of Queensland and Victoria University of Wellington. In the experiment, parents and children took turns opening boxes with emotion-evoking objects: stickers (happy), a toy spider (scared), a broken photo (sad) and toy poop (disgust). Their partner then guessed what was inside from their facial expression. Parents were better at reading their own child's expressions than other adults were. Parents who didn't know a child did no better than adults without children. In other words, understanding a child's emotions grows from closeness and everyday interaction with that child, not just from being a parent."
+      },
+      {
+        "type": "h",
+        "text": "Practical tips for parents"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Set aside screen-free, face-to-face time every day. Playing, eating or telling stories while looking at each other helps you read your child's expressions better, and helps your child read yours.",
+          "Play \"guess the face.\" Make a happy, scared, sad or disgusted face and let your child guess, then switch roles. It's a fun way to practice recognizing emotions.",
+          "Name the feeling. When your child looks upset or scared, gently say what you see: \"You look surprised, don't you?\" This helps children recognize and express their emotions.",
+          "Show your own emotions honestly and calmly. The study suggests emotional understanding grows both ways, so children also learn by reading their parents' faces."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Source: Kye Palmer et al., \"Parent-child facial expression recognition: the role of familiarity in interactive contexts,\" Journal of Experimental Child Psychology (2027), DOI: 10.1016/j.jecp.2026.106696. Reported by Healthmedicinet, December 28, 2026 (https://healthmedicinet.com/familiar-children-emotional/)."
+      }
+    ],
+    "id": [
+      {
+        "type": "p",
+        "text": "Sebuah riset baru di Journal of Experimental Child Psychology menemukan bahwa orang tua dan anak saling membaca ekspresi emosi dengan lebih tepat dibandingkan saat membaca ekspresi orang yang tidak dikenal. Penelitinya berasal dari Adelaide University, University of Queensland, dan Victoria University of Wellington. Dalam percobaannya, orang tua dan anak bergantian membuka kotak berisi benda pemancing emosi: stiker (senang), mainan laba-laba (takut), foto rusak (sedih), dan mainan \"kotoran\" (jijik). Setelah itu mereka menebak isi kotak dari ekspresi wajah pasangannya. Orang tua lebih jago membaca ekspresi anaknya sendiri daripada orang dewasa lain. Orang tua yang tidak mengenal si anak juga tidak lebih jago daripada orang dewasa yang belum punya anak. Artinya, kemampuan memahami emosi anak tumbuh dari kedekatan dan interaksi sehari-hari dengan anak itu, bukan sekadar dari status sebagai orang tua."
+      },
+      {
+        "type": "h",
+        "text": "Tips praktis untuk Ayah & Bunda"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Sediakan waktu tatap muka tanpa gawai setiap hari. Main, makan, atau bercerita sambil saling menatap membantu Ayah/Bunda makin peka membaca ekspresi si Kecil, dan sebaliknya.",
+          "Main \"tebak ekspresi\". Tunjukkan wajah senang, takut, sedih, atau jijik, lalu minta si Kecil menebak. Gantian juga. Permainan sederhana ini melatih kemampuan mengenali emosi dengan cara yang seru.",
+          "Beri nama pada perasaan. Saat si Kecil terlihat kesal atau takut, ucapkan perasaannya dengan lembut: \"Kamu kelihatan kaget, ya?\" Dengan begitu anak belajar mengenali dan mengungkapkan emosinya.",
+          "Tunjukkan emosi Ayah/Bunda dengan jujur dan tenang. Riset ini menunjukkan pemahaman emosi tumbuh dua arah, jadi anak juga belajar membaca wajah orang tuanya."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sumber: Kye Palmer dkk., \"Parent-child facial expression recognition: the role of familiarity in interactive contexts\", Journal of Experimental Child Psychology (2027), DOI: 10.1016/j.jecp.2026.106696. Diliput oleh Healthmedicinet, 28 Desember 2026 (https://healthmedicinet.com/familiar-children-emotional/)."
+      }
+    ]
+  }
+},
   {
     "id": "dialogic-reading-storytellers-2026-12-31",
     "date": "2026-12-31",
