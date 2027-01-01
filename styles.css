@@ -2083,3 +2083,74 @@ button {
     padding: 22px 20px 28px;
   }
 }
+
+/* Meta evaluation fixes: language labels, sample galleries, static library */
+[hidden] { display: none !important; }
+.book-language {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 10px;
+  padding: 4px 10px;
+  border: 1px solid rgba(232, 188, 120, 0.65);
+  border-radius: 999px;
+  background: rgba(250, 246, 240, 0.1);
+  color: #fff3dc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+.spotlight-meta-row .book-language { margin: 0; }
+.book-card-title, .spotlight-title { overflow-wrap: anywhere; }
+.book-card-body { min-width: 0; }
+.edition-compare-single { grid-template-columns: 1fr; }
+.hero-books-caption {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+}
+.hero-books-caption strong { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; }
+.hero-books-caption span { display: inline-block; margin-top: 4px; font-size: 0.74rem; color: var(--ink-secondary); }
+.book-samples { margin: 0 0 18px; padding-top: 14px; border-top: 1px solid var(--rule-dark); }
+.book-samples-title { margin: 0 0 9px; color: var(--ink-on-dark); font-size: 0.76rem; font-weight: 700; }
+.book-samples-strip { display: grid; grid-template-columns: repeat(var(--sample-cols, 3), minmax(0, 1fr)); gap: 8px; }
+.sample-thumb { display: block; overflow: hidden; border-radius: 6px; background: var(--bg-ivory); border: 1px solid rgba(250, 246, 240, 0.25); }
+.sample-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
+.sample-thumb:focus-visible { outline: 2px solid var(--accent-honey); outline-offset: 2px; }
+.sample-lightbox { width: min(1100px, calc(100% - 24px)); max-width: none; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); padding: 16px; border: 0; border-radius: var(--radius-lg); background: var(--bg-navy); color: var(--ink-on-dark); }
+.sample-lightbox::backdrop { background: rgba(12, 18, 30, 0.82); }
+.sample-lightbox-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sample-lightbox-top p { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.sample-lightbox-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
+.sample-lightbox-stage img { display: block; width: 100%; max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); object-fit: contain; }
+.sample-control { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid rgba(250, 246, 240, 0.4); background: rgba(250, 246, 240, 0.08); color: var(--ink-on-dark); font-size: 1.2rem; cursor: pointer; }
+.sample-control:hover { background: rgba(250, 246, 240, 0.2); }
+@media (max-width: 520px) {
+  .sample-lightbox { padding: 10px; }
+  .sample-lightbox-stage { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sample-lightbox-stage img { grid-column: 1 / -1; grid-row: 1; }
+  #samplePrev { grid-row: 2; justify-self: start; }
+  #sampleNext { grid-row: 2; justify-self: end; }
+  .book-samples-strip { gap: 10px; }
+}
+html:not([data-lang="id"]) .article-lang[lang="id"],
+html[data-lang="id"] .article-lang[lang="en"] { display: none; }
+a.archive-read-btn { text-decoration: none; }
+a.btn { text-decoration: none; }
+.article-static-list { margin-top: 36px; }
+.library-enhanced .article-static-list { display: none; }
+.article-static { margin-bottom: 12px; padding: 18px 24px; background: var(--bg-ivory); border: 1px solid var(--rule-light); border-radius: var(--radius-md); }
+.article-static summary { cursor: pointer; font-weight: 600; color: var(--ink-primary); line-height: 1.5; }
+.article-static-body { margin-top: 20px; overflow-wrap: anywhere; }
+.modal-content { overflow-wrap: anywhere; }
+.announcement-inner { flex-wrap: wrap; }
+
+.hero-center { flex-direction: column; }
+.hero-books-caption { max-width: 410px; }
+
+.footer-amazon { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; line-height: 1.5; overflow-wrap: anywhere; }

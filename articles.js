@@ -5,7 +5,9 @@
    at the TOP of the list below, and edit the fields.
    The website automatically shows the newest article (by date)
    as "Today's Parenting Read" and lists every article in the
-   Library Archive. No other file needs to change.
+   Library Archive. After editing, run:
+     python3 tools/build-articles.py
+   Then upload both articles.js and index.html.
 
    Fields:
      id        unique slug (used in links)
